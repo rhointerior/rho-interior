@@ -25,11 +25,13 @@ function brevoPost(path, payload) {
   });
 }
 
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
 exports.handler = async (event) => {
   const params = new URLSearchParams(event.body);
-  const name = params.get('name') || 'Friend';
-  const email = params.get('email');
-  if (!email) return { statusCode: 400, body: 'Missing email' };
+  const name = (params.get('name') || 'Friend').replace(/\s+/g, ' ').trim().slice(0, 120) || 'Friend';
+  const email = (params.get('email') || '').trim().slice(0, 200);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { statusCode: 400, body: 'Missing or invalid email' };
 
   // Logo images hosted on Netlify — externally referenced so Gmail renders them
   const BASE = 'https://scintillating-stardust-2f35e7.netlify.app';
@@ -78,8 +80,8 @@ exports.handler = async (event) => {
         <!-- BODY COPY -->
         <tr>
           <td style="padding:36px 40px 36px;">
-            <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.85;color:#F0E0CC;">Dear ${name},</p>
-            <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.85;color:#F0E0CC;">Thank you for your interest in <em>rho interior</em>. We are delighted to have you on our list and will be in touch as soon as our website launches.</p>
+            <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.85;color:#F0E0CC;">Dear ${esc(name)},</p>
+            <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.85;color:#F0E0CC;">Thank you for your interest in <em>rho interior</em>. We are delighted to have you on our list and will write when there is news from the studio, starting with the opening of our portfolio.</p>
             <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.85;color:#F0E0CC;">Until then, we look forward to welcoming you into a world of considered design.</p>
           </td>
         </tr>
@@ -118,7 +120,7 @@ exports.handler = async (event) => {
 </body>
 </html>`;
 
-  const internalHtml = `<p>New subscriber: <strong>${name}</strong> &lt;${email}&gt;</p>`;
+  const internalHtml = `<p>New subscriber: <strong>${esc(name)}</strong> &lt;${esc(email)}&gt;</p>`;
 
   // Send confirmation to subscriber
   const confirmResult = await brevoPost('/v3/smtp/email', {
@@ -137,17 +139,18 @@ exports.handler = async (event) => {
   });
 
   // Add to Brevo contact list #2
-  await brevoPost('/v3/contacts', {
+  const contactResult = await brevoPost('/v3/contacts', {
     email,
     attributes: { FIRSTNAME: name },
     listIds: [2],
     updateEnabled: true
   });
 
-  console.log(`Subscriber saved: ${email}, confirm status: ${confirmResult.status}`);
+  console.log(`Subscriber: ${email}, confirm status: ${confirmResult.status}, contact status: ${contactResult.status}`);
 
-  return {
-    statusCode: 200,
-    body: 'ok'
-  };
+  // The sign-up counts as done if the contact was saved or the confirmation went out.
+  if (confirmResult.status >= 300 && contactResult.status >= 300) {
+    return { statusCode: 502, body: 'Sign-up failed' };
+  }
+  return { statusCode: 200, body: 'ok' };
 };
