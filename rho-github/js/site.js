@@ -113,6 +113,22 @@
     if (plate) plate.remove();
   }
 
+
+  /* ── 3D room: load the model only when it is about to be seen ── */
+  (function () {
+    var host = document.querySelector('[data-room]');
+    if (!host) return;
+    var started = false;
+    function load() {
+      if (started) return; started = true;
+      var sc = document.createElement('script'); sc.src = '/js/room.js'; sc.defer = true;
+      sc.onerror = function () { host.classList.add('is-failed'); };
+      document.body.appendChild(sc);
+    }
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { load(); ob.disconnect(); } }, { rootMargin: '600px' }).observe(host);
+  })();
+
   /* ── forms ── */
   var loadedAt = Date.now();
   Array.prototype.slice.call(document.querySelectorAll('form[data-endpoint]')).forEach(function (form) {

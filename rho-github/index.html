@@ -168,10 +168,35 @@
     <div class="wrap grid12">
       <h2 class="display display--l work__head" id="work-title">Selected work</h2>
       <div class="work__body">
-        <div id="projects"></div>
+        <div id="projects">
+          <article class="case" aria-labelledby="case-title">
+            <header class="case__head">
+              <h3 class="case__title" id="case-title">Davonne</h3>
+              <p class="case__meta">Family living room, Lekki Phase 1, Lagos</p>
+              <p class="case__text">Design and production of a family living room: a modular sectional, layered lighting and a floating TV console with a lit feature wall.</p>
+              <ul class="case__scope"><li>furniture</li><li>lighting</li><li>TV console</li></ul>
+            </header>
+            <div class="room" data-room data-cursor="drag">
+              <canvas tabindex="0" aria-label="Interactive 3D model of the Davonne living room. Drag to turn it, scroll to zoom."></canvas>
+              <div class="room__tags" aria-hidden="true"></div>
+              <p class="room__fail">Your browser could not start the 3D view.</p>
+              <div class="room__bar" role="group" aria-label="Model controls">
+                <button type="button" data-view="free" aria-pressed="true">Room</button>
+                <button type="button" data-view="plan" aria-pressed="false">Plan</button>
+                <button type="button" data-view="front" aria-pressed="false">Elevation</button>
+                <button type="button" data-measure aria-pressed="false">Measurements</button>
+              </div>
+              <p class="room__hint" aria-hidden="true">drag to turn, scroll to zoom</p>
+            </div>
+            <div class="case__pair">
+              <figure class="ph"><div class="ph__box"><span>Before photo</span></div></figure>
+              <figure class="ph"><div class="ph__box"><span>After photo</span></div></figure>
+            </div>
+          </article>
+        </div>
         <div class="plate" id="plate">
           <div>
-            <p class="plate__title">The first projects are being photographed.</p>
+            <p class="plate__title">More projects are being photographed.</p>
             <p class="plate__text">They will be published here. Leave your email to hear when they are.</p>
           </div>
         </div>
