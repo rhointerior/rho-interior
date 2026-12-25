@@ -114,19 +114,37 @@
   }
 
 
-  /* ── 3D room: load the model only when it is about to be seen ── */
+  /* ── drawings: tabs and enlarge ── */
   (function () {
-    var host = document.querySelector('[data-room]');
-    if (!host) return;
-    var started = false;
-    function load() {
-      if (started) return; started = true;
-      var sc = document.createElement('script'); sc.src = '/js/room.js'; sc.defer = true;
-      sc.onerror = function () { host.classList.add('is-failed'); };
-      document.body.appendChild(sc);
+    var root = document.querySelector('[data-views]');
+    if (!root) return;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function show(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        panel.hidden = !on;
+      });
     }
-    if (!('IntersectionObserver' in window)) { load(); return; }
-    new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { load(); ob.disconnect(); } }, { rootMargin: '600px' }).observe(host);
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; show(n); n.focus();
+      });
+    });
+    var box = document.createElement('dialog');
+    box.className = 'lightbox';
+    box.innerHTML = '<button type="button" class="lightbox__close" aria-label="Close">Close</button><img alt="">';
+    document.body.appendChild(box);
+    var big = box.querySelector('img');
+    Array.prototype.slice.call(root.querySelectorAll('.views__fig img')).forEach(function (img) {
+      img.tabIndex = 0; img.setAttribute('role', 'button');
+      function open() { big.src = img.src; big.alt = img.alt; if (box.showModal) box.showModal(); else box.setAttribute('open', ''); }
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    box.addEventListener('click', function () { box.close ? box.close() : box.removeAttribute('open'); });
   })();
 
   /* ── project photos: a figure with data-src swaps its placeholder for the photo once the file exists in /work ── */

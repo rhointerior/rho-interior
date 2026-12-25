@@ -179,18 +179,19 @@
             <figure class="ph ph--hero" data-src="/work/davonne-finished.jpg" data-alt="The finished Davonne living room">
               <div class="ph__box"><span class="ph__label">Finished room</span><span class="ph__file">photo to come</span></div>
             </figure>
-            <p class="case__sub">Explore the room in 3D</p>
-            <div class="room" data-room data-cursor="drag">
-              <canvas tabindex="0" aria-label="Interactive 3D model of the Davonne living room. Drag to turn it, scroll to zoom."></canvas>
-              <div class="room__tags" aria-hidden="true"></div>
-              <p class="room__fail">Your browser could not start the 3D view.</p>
-              <div class="room__bar" role="group" aria-label="Model controls">
-                <button type="button" data-view="free" aria-pressed="true">Room</button>
-                <button type="button" data-view="plan" aria-pressed="false">Plan</button>
-                <button type="button" data-view="front" aria-pressed="false">Elevation</button>
-                <button type="button" data-measure aria-pressed="false">Measurements</button>
+            <p class="case__sub">The room, measured</p>
+            <div class="views" data-views>
+              <div class="views__bar" role="tablist" aria-label="Drawings">
+                <button type="button" role="tab" id="t-elev" aria-controls="v-elev" aria-selected="true">Elevation</button>
+                <button type="button" role="tab" id="t-plan" aria-controls="v-plan" aria-selected="false" tabindex="-1">Plan</button>
               </div>
-              <p class="room__hint" aria-hidden="true">drag to turn, scroll to zoom</p>
+              <figure class="views__fig" id="v-elev" role="tabpanel" aria-labelledby="t-elev" data-cursor="zoom">
+                <img src="/work/davonne-elevation.jpg" width="1672" height="941" alt="Elevation of the Davonne living room: the sectional facing the lit TV wall with a floating console, with dimensions in centimetres." loading="lazy" decoding="async">
+              </figure>
+              <figure class="views__fig" id="v-plan" role="tabpanel" aria-labelledby="t-plan" data-cursor="zoom" hidden>
+                <img src="/work/davonne-plan.jpg" width="1536" height="1024" alt="Plan of the Davonne living room: a 383 by 318 cm room with a 250 cm sectional and 180 cm chaise, with dimensions in centimetres." loading="lazy" decoding="async">
+              </figure>
+              <p class="views__note">Select a drawing to enlarge it.</p>
             </div>
             <div class="case__pair">
               <figure class="ph" data-src="/work/davonne-before.jpg" data-alt="The living room before the project"><div class="ph__box"><span class="ph__label">Before</span><span class="ph__file">photo to come</span></div></figure>
