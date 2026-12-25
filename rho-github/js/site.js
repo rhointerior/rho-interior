@@ -129,6 +129,17 @@
     new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { load(); ob.disconnect(); } }, { rootMargin: '600px' }).observe(host);
   })();
 
+  /* ── project photos: a figure with data-src swaps its placeholder for the photo once the file exists in /work ── */
+  Array.prototype.slice.call(document.querySelectorAll('figure.ph[data-src]')).forEach(function (fig) {
+    var probe = new Image();
+    probe.onload = function () {
+      var img = document.createElement('img');
+      img.src = fig.dataset.src; img.alt = fig.dataset.alt || ''; img.decoding = 'async'; img.loading = 'lazy';
+      fig.innerHTML = ''; fig.appendChild(img); fig.classList.add('is-photo');
+    };
+    probe.src = fig.dataset.src;
+  });
+
   /* ── forms ── */
   var loadedAt = Date.now();
   Array.prototype.slice.call(document.querySelectorAll('form[data-endpoint]')).forEach(function (form) {
