@@ -21,6 +21,10 @@ R = [
     ('davonne', '/projects/davonne/', 'Project Davonne', 'projects', 'A family living room in Lekki Phase 1, from measured drawing to finished room.', ''),
     ('davonne-wall', '/projects/davonne/wall/', 'The wall', 'projects', 'Project Davonne: television, shelves, console and concealed light on one wall.', ''),
     ('davonne-plan', '/projects/davonne/plan/', 'The plan', 'projects', 'Project Davonne: the measured plan.', ''),
+    ('jones', '/projects/jones/', 'Project Jones', 'projects', 'A living and dining room proposal: curved seating, dark timber and terracotta.', ''),
+    ('jones-living', '/projects/jones/living/', 'The living area', 'projects', 'Project Jones: the living area and television wall.', ''),
+    ('jones-dining', '/projects/jones/dining/', 'The dining area', 'projects', 'Project Jones: the dining area.', ''),
+    ('jones-palette', '/projects/jones/palette/', 'The palette', 'projects', 'Project Jones: mahogany, earth, terracotta, sand and parchment.', ''),
     ('contact', '/contact/', 'Begin a project', 'contact', 'Begin a project with rhö interior.', ''),
     ('join', '/contact/mailing-list/', 'Mailing list', 'contact', 'Hear about new projects by rhö interior.', ''),
 ]
@@ -30,8 +34,12 @@ def bar(i):
     """The line at the foot of every page: the pages in this section, and the way on."""
     name, path, label, sec = R[i][:4]
     group = [r for r in R if sec and r[3] == sec]
+    if sec == 'projects':   # inside a project, list that project's own pages; on Projects, list the projects
+        job = path.split('/')[2] if path.count('/') > 2 else ''
+        group = [r for r in group if r[1] == '/projects/' or (r[1].split('/')[2] == job if job else r[1].count('/') == 3)]
     links = ''.join(f'<a href="{r[1]}"{" aria-current=page" if r[1] == path else ""}>{r[2]}</a>' for r in group)
-    count = f'<span class="bar__count">{group.index(R[i]) + 1} of {len(group)}</span>' if group else '<span class="bar__hint">Swipe up</span>'
+    n = [r for r in group if not (sec == 'projects' and r[1] == '/projects/')]
+    count = f'<span class="bar__count">{f"{n.index(R[i]) + 1} of {len(n)}" if R[i] in n else f"{len(n)} projects"}</span>' if group else '<span class="bar__hint">Swipe up</span>'
     back = f' data-prev="{R[i-1][1]}" data-prev-name="{R[i-1][2]}"' if i > 1 else ''
     nxt = f'<a class="bar__next" rel="next" href="{R[i+1][1]}"><span>Next</span>{R[i+1][2]}</a>' if i + 1 < len(R) else '<a class="bar__next" href="/home/"><span>Back to</span>Home</a>'
     return f'    <nav class="bar" aria-label="Pages"{back}><div class="wrap bar__in"><div class="bar__list">{links}</div>{count}{nxt}</div></nav>'
