@@ -41,6 +41,8 @@
   /* ── tape measure: 1px = 1mm, travels 1:1 with the page ── */
   var tape = document.getElementById('tape');
   var reading = document.getElementById('tape-reading');
+  var marker = reading.parentNode;
+  var level = 0.5; // the marker sits level with the mouse, or halfway down without one
   var ticking = false;
 
   function buildTape() {
@@ -59,11 +61,17 @@
     ticking = false;
     var y = window.scrollY || window.pageYOffset;
     tape.style.transform = 'translate3d(0,' + (-y) + 'px,0)';
-    reading.textContent = ((y + window.innerHeight / 2) / 1000).toFixed(2) + ' m';
+    marker.style.top = (level * 100) + '%';
+    reading.classList.toggle('is-above', level > 0.95);
+    reading.textContent = ((y + window.innerHeight * level) / 1000).toFixed(2) + ' m';
     nav.classList.toggle('is-solid', y > window.innerHeight * 0.55);
   }
   function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(frame); } }
   window.addEventListener('scroll', onScroll, { passive: true });
+  if (!reduceMotion) window.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    level = Math.max(0, Math.min(1, e.clientY / window.innerHeight)); onScroll();
+  }, { passive: true });
   window.addEventListener('resize', function () { buildTape(); onScroll(); });
   window.addEventListener('load', function () { buildTape(); frame(); });
   if ('ResizeObserver' in window) new ResizeObserver(function () { buildTape(); }).observe(document.body);

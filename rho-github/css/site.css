@@ -486,3 +486,11 @@ html.arrival.nav-in .nav { opacity: 1; }
 .founder__text p { color: var(--dim); max-width: 38em; }
 .founder__text p + p { margin-top: 1em; }
 @media (min-width: 900px) { .founder { grid-template-columns: 5fr 7fr; gap: 48px; } .founder__id { grid-column: 1; } .founder__text { grid-column: 2; } }
+.founder__text p { overflow-wrap: break-word; }
+
+/* ── the pointer as a tape measure, eased scrolling (js/tape.js) ── */
+.tapeline { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 90; pointer-events: none; max-width: none; }
+html.has-tape, html.has-tape *:not(input):not(textarea):not(select):not(option) { cursor: none !important; }
+html.eased { scroll-behavior: auto; }
+.tape__reading.is-above { top: -21px; }
+section:focus, main:focus { outline: none; }
