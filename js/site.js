@@ -17,8 +17,21 @@
     document.body.style.overflow = open ? 'hidden' : '';
   }
   toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+  /* touch screens wide enough for the full menu have no hover: first tap opens the list, second tap follows the link */
+  var groups = [].slice.call(document.querySelectorAll('.nav__group')), touched = false;
+  function openGroup(g) { groups.forEach(function (x) { x.classList.toggle('is-open', x === g); }); }
+  document.addEventListener('pointerdown', function (e) {
+    touched = e.pointerType === 'touch';
+    if (!e.target.closest || !e.target.closest('.nav__group')) openGroup(null);
+  }, true);
   document.getElementById('menu').addEventListener('click', function (e) {
-    if (e.target.closest('a')) setMenu(false);
+    var a = e.target.closest('a'); if (!a) return;
+    var g = a.closest('.nav__group');
+    if (touched && g && !a.classList.contains('nav__sub') && !g.classList.contains('is-open') && window.matchMedia('(min-width: 900px)').matches) {
+      e.preventDefault(); openGroup(g); return;
+    }
+    openGroup(null); setMenu(false);
+    if (a.classList.contains('nav__sub')) a.blur();
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
