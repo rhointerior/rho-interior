@@ -277,7 +277,7 @@
     } else if (hotK > 0) { hotK = Math.max(0, hotK - dt / 140); busy = true; }
 
     var onDrawing = hot && hot.matches('[data-enlarge] img');
-    if (hotK > 0 && hotRect && !onDrawing && hotText !== 'Enlarge') dimension(hotRect, hotText, hotK);
+    if (hotK > 0 && hotRect && !onDrawing && hotText !== 'Enlarge' && !(hot && hot.closest('.nav__group'))) dimension(hotRect, hotText, hotK);
 
     if (seen && inside && !field) {
       if (down && pull) {

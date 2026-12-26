@@ -74,6 +74,7 @@ for i, (name, path, label, sec, desc, look) in enumerate(R):
     for k, v in {'HOME': ' data-home' if name == 'welcome' else '', 'BODY': f' class="{look or "inner"}"', 'FROM': str(max(0, i - 1)),
                  'TITLE': title, 'DESC': desc, 'PATH': path, 'MAIN': read('pages', name + '.html')}.items(): h = h.replace('{{' + k + '}}', v)
     h = h.replace('{{BAR}}', bar(i))
+    h = h.replace(f'class="nav__sub" href="{path}"', f'class="nav__sub" href="{path}" aria-current="page"')
     if sec: h = h.replace(f'    <a href="/{sec}/">', f'    <a href="/{sec}/" aria-current="{"page" if path == "/" + sec + "/" else "true"}">', 1)
     f = os.path.join(out, path.strip('/'), 'index.html'); os.makedirs(os.path.dirname(f), exist_ok=True)
     open(f, 'w', encoding='utf-8').write(finish(h))
