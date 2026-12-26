@@ -15,19 +15,22 @@
     g.globalAlpha = 1;
   }
 
+  /* long loose waves: the shape turns over from line to line, so one rises where a lower one dips.
+     The turn is slow enough that lines pinch and open but never cross. The pointer parts them. */
   function flow(g, w, h, fx, fy, t) {
-    var gap = Math.max(11, Math.min(20, h / 34)), R = Math.min(w, h) * 0.17;
-    g.lineWidth = 1.2;
-    for (var y = gap / 2, n = 0; y < h; y += gap, n++) {
-      var d = y - fy, side = d < 0 ? -1 : 1, close = Math.max(0, 1 - Math.abs(d) / (R * 2.2));
+    var gap = Math.max(12, Math.min(22, h / 32)), R = Math.min(w, h) * 0.13, L = Math.min(w, h) * 1.15;
+    var A = h * 0.068, B = h * 0.022, k = 6.283 / L;
+    g.lineWidth = 1.3;
+    for (var y = -h * 0.12, n = 0; y < h * 1.12; y += gap, n++) {
+      var p = y / h * 9.8 + 2.5, q = y / h * 7 - 1, close = Math.max(0, 1 - Math.abs(y - fy) / (h * 0.3));
       g.beginPath();
-      for (var x = -10; x <= w + 10; x += 8) {
-        var u = (x - fx) / (R * 1.25), lift = R * R / Math.pow(1 + u * u, 1.5);
-        var yy = fy + side * (Math.abs(d) / 2 + Math.sqrt(d * d / 4 + lift));
+      for (var x = -10; x <= w + 10; x += 6) {
+        var d = y + A * Math.sin(k * x - p - t * 0.00022) + B * Math.sin(1.9 * k * x + q - t * 0.00031) - fy;
+        var u = (x - fx) / (R * 1.7), v = d / R, yy = fy + d + 1.7 * d * Math.exp(-u * u - v * v);
         if (x < 0) g.moveTo(x, yy); else g.lineTo(x, yy);
       }
-      g.setLineDash([70 + (n * 37) % 60, 12]);
-      g.lineDashOffset = -(t * (0.035 + 0.05 * close) + n * 53);
+      g.setLineDash([210 + (n * 67) % 170, 14]);
+      g.lineDashOffset = -(t * (0.035 + 0.04 * close) + n * 97);
       g.strokeStyle = close > 0.4 ? '#C87848' : '#F0E0CC';
       g.globalAlpha = 0.32 + 0.6 * close; g.stroke();
     }
