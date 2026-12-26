@@ -556,3 +556,7 @@ html.has-tape .compare__range { cursor: none !important; }
   .split--form .field input, .split--form .field select, .split--form .field textarea { font-size: 25px; } .split--form .field textarea { height: 130px; } .field label { font-size: 14px; }
   .nav__toggle, .bar__count, .bar__hint, .bar__next span { font-size: 15px; } .bar__next { font-size: 34px; } .bar__in { min-height: 88px; }
 }
+.case__title { font-size: clamp(44px, min(6.4vw, 14vh), 112px); line-height: .92; white-space: nowrap; }
+@media (min-width: 600px) and (max-width: 899px) and (min-height: 860px) { .case__title { font-size: 92px; } }
+@media (min-width: 900px) { .case__title { font-size: clamp(40px, min(4.9vw, 12vh), 92px); } .case__head { column-gap: clamp(36px, 4.5vw, 80px); } .facts { column-gap: clamp(20px, 2.6vw, 52px); } .facts dd { font-size: clamp(16px, 1.32vw, 20px); white-space: nowrap; } }
+@media (min-width: 900px) and (max-width: 1099px) { .facts dd { white-space: normal; } }
