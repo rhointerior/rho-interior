@@ -2,7 +2,8 @@
    Move: the blade pays out behind the hook and winds back in.
    Hover a link, button or drawing: it is dimensioned.
    Press and drag on empty space: measure anything on the page.
-   Only for a real mouse, and never when reduced motion is on. The logos are never measured. */
+   Touch: the finger pulls the tape, and a swipe moves to the next or previous page.
+   Never when reduced motion is on. The logos are never measured. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -39,7 +40,7 @@
     });
   }
 
-  if (!mq('(hover: hover) and (pointer: fine)') || mq('(forced-colors: active)')) return;
+  if (mq('(forced-colors: active)')) return;
 
   /* ── the tape ── */
   var cv = document.createElement('canvas');
@@ -54,6 +55,7 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
     wake();
   }
 
@@ -63,7 +65,7 @@
   var seen = false, inside = false, down = false, field = false;
   var hot = null, hotK = 0, hotRect = null, hotText = '';
   var pull = null, pullEnd = null; // page coordinates
-  var raf = 0, last = 0;
+  var raf = 0, last = 0, finger = false, sign = '';
 
   var SKIP = '.nav__brand, .foot__brand, .mark';
   var HOT = 'a, button, [data-enlarge] img, summary, label[for]';
@@ -82,6 +84,7 @@
 
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType && e.pointerType !== 'mouse') return;
+    finger = false;
     p.x = e.clientX; p.y = e.clientY;
     if (!seen) { seen = true; tail.x = p.x + REST * 0.7; tail.y = p.y + REST * 0.7; root.classList.add('has-tape'); }
     inside = true;
@@ -92,7 +95,7 @@
 
   /* carry the tape across to the next page, so it doesn't vanish between them */
   window.addEventListener('pagehide', function () {
-    if (seen && inside) try { sessionStorage.setItem('rho-tape', [p.x, p.y, Date.now()].join()); } catch (e) {}
+    if (seen && inside && !finger) try { sessionStorage.setItem('rho-tape', [p.x, p.y, Date.now()].join()); } catch (e) {}
   });
   try {
     var was = (sessionStorage.getItem('rho-tape') || '').split(',').map(Number);
@@ -106,7 +109,7 @@
   document.addEventListener('mouseenter', function () { inside = true; wake(); });
 
   document.addEventListener('mousedown', function (e) {
-    if (e.button !== 0 || !seen) return;
+    if (e.button !== 0 || !seen || finger) return;
     var t = e.target;
     if (!t.closest || t.closest(HOT + ',' + FIELD + ',' + SKIP + ',' + TEXT + ',dialog')) return;
     if (e.clientX >= root.clientWidth) return;   // scrollbar
@@ -120,6 +123,61 @@
   function release() { if (down) { down = false; tail.x = pull.x - window.scrollX; tail.y = pull.y - window.scrollY; pull = null; wake(); } }
   window.addEventListener('mouseup', release);
   window.addEventListener('blur', release);
+
+  /* ── touch ── */
+  (function () {
+    var go = window.rhoTravel, nav = document.getElementById('nav');
+    if (!go) return;                              // the welcome screen has its own edge to pull
+    var drawing = document.querySelector('canvas[data-field]');
+    var s = null, rest = 0;
+    var fits = function () { return root.scrollHeight <= window.innerHeight + 3; };
+    var quit = function () { s = null; sign = ''; hot = null; if (down) release(); clearTimeout(rest); rest = setTimeout(function () { if (finger) { inside = false; wake(); } }, 420); };
+
+    document.addEventListener('touchstart', function (e) {
+      if (e.touches.length > 1) { quit(); return; }
+      if (nav.classList.contains('is-open') || document.querySelector('dialog[open]')) return;
+      var t = e.touches[0], el = e.target;
+      if (t.clientX < 18 || t.clientX > W - 18) return;      // leave the browser's own back swipe alone
+      if (el.closest && el.closest('input:not([type=range]), textarea, select')) return;
+      clearTimeout(rest); finger = true; seen = true;
+      s = { x: t.clientX, y: t.clientY, t: performance.now(), slide: !!(el.closest && el.closest('.compare')), axis: '',
+            top: window.scrollY <= 2, end: window.scrollY + window.innerHeight >= root.scrollHeight - 3 };
+      if (!s.slide) { look(el); wake(); }
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function (e) {
+      if (!s) return;
+      if (e.touches.length > 1) { quit(); return; }
+      var t = e.touches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
+      if (!s.axis) {
+        if (Math.hypot(dx, dy) < 9) return;
+        s.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        if (s.slide && s.axis === 'x') { s = null; return; }  // sliding the drawing into the room
+        hot = null; hotK = 0; field = false; inside = true; down = true;
+        pull = { x: s.x + window.scrollX, y: s.y + window.scrollY };
+      }
+      if (fits() && e.cancelable) e.preventDefault();
+      p.x = t.clientX; p.y = t.clientY; pullEnd = { x: p.x + window.scrollX, y: p.y + window.scrollY };
+      var way = heading(dx, dy, false); sign = way ? (way === go.next ? 'Next: ' : 'Back: ') + way.label : '';
+      wake();
+    }, { passive: false });
+
+    /* up or left is on, down or right is back. A slow pull has to go further than a flick. */
+    function heading(dx, dy, flick) {
+      var d = s.axis === 'x' ? dx : dy, on = d < 0;
+      if (s.axis === 'y' && !(on ? s.end : s.top)) return null;
+      if (!flick && drawing) return null;                    // room to play with density and flow
+      var far = flick ? 48 : Math.min(150, (s.axis === 'x' ? W : H) * 0.24);
+      return Math.abs(d) > far ? (on ? go.next : go.prev) : null;
+    }
+    document.addEventListener('touchend', function (e) {
+      if (!s) return;
+      var t = e.changedTouches[0], way = s.axis ? heading(t.clientX - s.x, t.clientY - s.y, performance.now() - s.t < 420) : null;
+      quit(); if (way) go.to(way.href);
+    });
+    document.addEventListener('touchcancel', quit);
+  })();
+
   window.addEventListener('scroll', function () {
     if (pull && down) pullEnd = { x: p.x + window.scrollX, y: p.y + window.scrollY };
     else if (inside && seen) look(document.elementFromPoint(p.x, p.y));
@@ -227,7 +285,7 @@
         var L = Math.hypot(p.x - sx, p.y - sy);
         blade(sx, sy, p.x, p.y);
         body(p.x, p.y, Math.atan2(p.y - sy, p.x - sx));
-        if (L > 12) label(L >= 1000 ? (L / 1000).toFixed(2) + ' m' : cm(L), p.x, p.y + 30, 1);
+        if (L > 12) label(sign || (L >= 1000 ? (L / 1000).toFixed(2) + ' m' : cm(L)), p.x, finger ? p.y - 74 : p.y + 30, 1);
       } else {
         /* over something clickable only the hook shows, so its words stay readable */
         if (hot && !onDrawing) blade(p.x, p.y, p.x + Math.cos(ang), p.y + Math.sin(ang));

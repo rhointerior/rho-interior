@@ -8,7 +8,7 @@
 
   var wel = document.getElementById('welcome');
   if (wel) {
-    var enter = document.getElementById('enter'), read = document.getElementById('wel-read');
+    var enter = document.getElementById('enter'), read = document.getElementById('wel-read'), words = wel.querySelector('.wel__in');
     var tall = window.matchMedia('(max-width: 900px), (orientation: portrait)');
     var REST = function () { return tall.matches ? 62 : 58; };
     var x = 100, to = 100, raf = 0, last = 0, leaving = false, ready = false;
@@ -16,6 +16,7 @@
     var paint = function () {
       wel.style.setProperty('--x', x.toFixed(3) + '%');
       wel.classList.toggle('is-shut', x > 99.5);
+      if (tall.matches && !leaving) words.style.opacity = Math.max(0, Math.min(1, (x - 47) / 12)); else words.style.opacity = '';
       var span = tall.matches ? wel.clientHeight : wel.clientWidth;
       read.textContent = (span * (1 - x / 100) / 10).toFixed(1) + ' cm';
     };
@@ -47,9 +48,20 @@
       e.preventDefault(); leave();
     });
     window.addEventListener('wheel', function (e) { if (ready && e.deltaY > 12) leave(); }, { passive: true });
-    var ty = null;
-    wel.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
-    wel.addEventListener('touchend', function (e) { if (ready && ty !== null && ty - e.changedTouches[0].clientY > 60) leave(); });
+    /* touch: the finger holds the edge of the tape; let go past the pull and the room opens */
+    var hold = null;
+    wel.addEventListener('touchstart', function (e) { hold = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, at: x } : null; }, { passive: true });
+    wel.addEventListener('touchmove', function (e) {
+      if (!hold || !ready || leaving || e.touches.length > 1) return;
+      if (e.cancelable) e.preventDefault();
+      var t = e.touches[0], d = tall.matches ? (t.clientY - hold.y) / wel.clientHeight : (t.clientX - hold.x) / wel.clientWidth;
+      go(Math.max(8, Math.min(92, hold.at + d * 100)));
+    }, { passive: false });
+    wel.addEventListener('touchend', function (e) {
+      if (!hold || !ready || leaving) return;
+      var t = e.changedTouches[0], up = hold.y - t.clientY, left = hold.x - t.clientX; hold = null;
+      if (up > 60 || left > 60) leave(); else if (Math.abs(up) > 8 || Math.abs(left) > 8) go(REST());
+    });
     window.addEventListener('resize', function () { if (ready && !leaving) go(REST()); });
     window.addEventListener('pageshow', function (e) {
       if (!e.persisted) return;
@@ -72,6 +84,8 @@
   var bar = document.querySelector('.bar');
   if (bar) {
     var next = bar.querySelector('[rel=next]'), prev = bar.dataset.prev;
+    var named = function (href, label) { return href ? { href: new URL(href, location.href).href, label: label } : null; };
+    window.rhoTravel = { next: next && named(next.href, next.lastChild.textContent), prev: named(prev, bar.dataset.prevName), to: function (h) { travel(h); } };
     var gone = false, armed = false, sum = 0, lastWheel = performance.now(), born = lastWheel;
     var travel = function (href) { if (href && !gone) { gone = true; location.href = href; } };
     window.addEventListener('pageshow', function () { gone = false; armed = false; sum = 0; born = lastWheel = performance.now(); });

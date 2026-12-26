@@ -30,8 +30,8 @@ def bar(i):
     name, path, label, sec = R[i][:4]
     group = [r for r in R if sec and r[3] == sec]
     links = ''.join(f'<a href="{r[1]}"{" aria-current=page" if r[1] == path else ""}>{r[2]}</a>' for r in group)
-    count = f'<span class="bar__count">{group.index(R[i]) + 1} of {len(group)}</span>' if group else ''
-    back = f' data-prev="{R[i-1][1]}"' if i > 1 else ''
+    count = f'<span class="bar__count">{group.index(R[i]) + 1} of {len(group)}</span>' if group else '<span class="bar__hint">Swipe up</span>'
+    back = f' data-prev="{R[i-1][1]}" data-prev-name="{R[i-1][2]}"' if i > 1 else ''
     nxt = f'<a class="bar__next" rel="next" href="{R[i+1][1]}"><span>Next</span>{R[i+1][2]}</a>' if i + 1 < len(R) else '<a class="bar__next" href="/home/"><span>Back to</span>Home</a>'
     return f'    <nav class="bar" aria-label="Pages"{back}><div class="wrap bar__in"><div class="bar__list">{links}</div>{count}{nxt}</div></nav>'
 
