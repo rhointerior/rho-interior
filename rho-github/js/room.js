@@ -70,13 +70,43 @@
   }
 
   Array.prototype.slice.call(document.querySelectorAll('[data-compare]')).forEach(function (box) {
-    var range = box.querySelector('input');
-    var set = function (v) { box.style.setProperty('--x', v + '%'); };
+    var range = box.querySelector('input'), after = box.querySelector('.compare__b'), edge = box.querySelector('.compare__edge');
+    var now = 50, raf = 0, from = null;
+    /* written straight on the picture and the tape, so the two can never part */
+    var set = function (v) {
+      now = v = Math.max(0, Math.min(100, +v)); range.value = v;
+      after.style.webkitClipPath = after.style.clipPath = 'inset(0 0 0 ' + v + '%)'; edge.style.left = v + '%';
+      box.style.setProperty('--x', v + '%');
+      box.classList.toggle('is-before', v > 78); box.classList.toggle('is-after', v < 22);   // only name the picture in view
+    };
+    var at = function (x) {
+      var r = box.getBoundingClientRect(), v = (x - r.left) / r.width * 100;
+      return v < 7 ? 0 : v > 93 ? 100 : v;       // near a side, finish the job: one whole picture
+    };
+    var glide = function (to) {
+      cancelAnimationFrame(raf);
+      if (reduce) { set(to); return; }
+      (function step() { set(Math.abs(to - now) < 0.4 ? to : now + (to - now) * 0.2); if (now !== to) raf = requestAnimationFrame(step); })();
+    };
     range.addEventListener('input', function () { set(range.value); });
-    box.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      var r = box.getBoundingClientRect(); range.value = (e.clientX - r.left) / r.width * 100; set(range.value);
-    });
+    box.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { cancelAnimationFrame(raf); set(at(e.clientX)); } });
+    /* touch: a browser's own slider only moves by its small handle on iPhone, so the whole picture is the handle */
+    box.addEventListener('touchstart', function (e) {
+      from = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, on: false } : null;
+    }, { passive: true });
+    box.addEventListener('touchmove', function (e) {
+      if (!from) return;
+      var q = e.touches[0], dx = Math.abs(q.clientX - from.x), dy = Math.abs(q.clientY - from.y);
+      if (!from.on) {
+        if (Math.max(dx, dy) < 5) return;
+        if (dy > dx) { from = null; return; }    // up or down still changes the page
+        from.on = true;
+      }
+      if (e.cancelable) e.preventDefault();
+      glide(at(q.clientX));
+    }, { passive: false });
+    box.addEventListener('touchend', function () { if (from && !from.on) glide(at(from.x)); from = null; });
+    box.addEventListener('touchcancel', function () { from = null; });
     set(range.value);
   });
 
