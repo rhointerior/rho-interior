@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact | rho interior</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Begin a project with rho interior.">
+<meta name="theme-color" content="#1A0E08">
+<link rel="icon" href="/rho-interior/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/rho-interior/favicon.ico" sizes="48x48">
+<link rel="icon" href="/rho-interior/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/rho-interior/apple-touch-icon.png">
+<link rel="preload" href="/rho-interior/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/rho-interior/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/rho-interior/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/rho-interior/css/site.css">
+<script src="/rho-interior/js/boot.js"></script>
+</head>
+<body id="top" class="inner">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="tape" aria-hidden="true">
+  <div class="tape__inner" id="tape"></div>
+  <div class="tape__marker"><span class="tape__reading" id="tape-reading">0.50 m</span></div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="/rho-interior/" aria-label="rho interior, home">
+    <img src="/rho-interior/rho-logo-name.svg" width="92" height="58" alt="">
+    <span class="nav__descriptor" aria-hidden="true">interior</span>
+  </a>
+  <nav class="nav__links" id="menu" aria-label="Main">
+    <a href="/rho-interior/about/">About</a>
+    <a href="/rho-interior/services/">Services</a>
+    <a href="/rho-interior/work/">Work</a>
+    <a href="/rho-interior/contact/" aria-current="page">Contact</a>
+    <a class="btn btn--small" href="/rho-interior/contact/">Begin a project</a>
+  </nav>
+  <button class="nav__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main id="main">
+
+  <section class="band band--dark" id="contact" aria-labelledby="contact-title">
+    <div class="wrap grid12">
+      <div class="contact__head prose">
+        <h1 class="display display--l" id="contact-title">Begin a project</h1>
+        <p class="lead contact__lead">Tell us about the space and what you want it to do. We read every enquiry and reply from design@rhointerior.com.</p>
+        <dl class="details">
+          <div><dt>Email</dt><dd><a href="mailto:design@rhointerior.com">design@rhointerior.com</a></dd></div>
+          <div><dt>Based in</dt><dd>Lagos, Nigeria</dd></div>
+          <div><dt>Registered as</dt><dd>rho interior, RC 9578123</dd></div>
+        </dl>
+      </div>
+      <div class="contact__form">
+        <form class="form panel" id="enquiry-form" method="post" data-endpoint="preview:enquiry" data-ok="Enquiry sent. We'll reply to {email} from design@rhointerior.com.">
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+          <input type="hidden" name="t" value="">
+          <div class="field">
+            <label for="e-name">Your name</label>
+            <input id="e-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+          </div>
+          <div class="form__row form__row--two">
+            <div class="field">
+              <label for="e-email">Email</label>
+              <input id="e-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+            </div>
+            <div class="field">
+              <label for="e-phone">Phone, optional</label>
+              <input id="e-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+            </div>
+          </div>
+          <div class="form__row form__row--two">
+            <div class="field">
+              <label for="e-type">Type of project</label>
+              <select id="e-type" name="type">
+                <option>Residential interior</option>
+                <option>Hospitality or commercial</option>
+                <option>Furnishing and styling</option>
+                <option>Design consultation</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="e-location">Where is the space?</label>
+              <input id="e-location" name="location" type="text" maxlength="120" placeholder="Area and city">
+            </div>
+          </div>
+          <div class="field">
+            <label for="e-message">About the space</label>
+            <textarea id="e-message" name="message" maxlength="4000" required placeholder="What it is, what it needs to do, and any dates you are working to."></textarea>
+          </div>
+          <div class="form__actions">
+            <button class="btn" type="submit">Send enquiry</button>
+            <p class="form__note">We use these details only to reply to your enquiry.</p>
+          </div>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="foot__brand" href="/rho-interior/" aria-label="rho interior, home">
+          <img src="/rho-interior/rho-logo-name.svg" width="116" height="73" alt="">
+          <span class="nav__descriptor" aria-hidden="true">interior</span>
+        </a>
+      </div>
+      <nav aria-label="Footer">
+        <p class="foot__title">Explore</p>
+        <ul class="foot__list">
+          <li><a href="/rho-interior/about/">About</a></li>
+          <li><a href="/rho-interior/services/">Services</a></li>
+          <li><a href="/rho-interior/work/">Work</a></li>
+          <li><a href="/rho-interior/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="foot__title">Contact</p>
+        <ul class="foot__list">
+          <li><a href="mailto:design@rhointerior.com">design@rhointerior.com</a></li>
+          <li>Lagos, Nigeria</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>&copy; 2026 rho interior. RC 9578123</span>
+      <span>6.5244&deg; N, 3.3792&deg; E</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/rho-interior/js/site.js"></script>
+<script src="/rho-interior/js/lenis.min.js"></script>
+<script src="/rho-interior/js/tape.js"></script>
+</body>
+</html>
