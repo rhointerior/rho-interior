@@ -8,10 +8,6 @@ D = 'Interior design for homes, offices, restaurants and lounges in Lagos, Niger
 R = [
     ('welcome', '/', '', '', 'The measure of a room. ' + D, 'welcome'),
     ('home', '/home/', 'Home', '', D, 'bleed'),
-    ('projects', '/projects/', 'Projects', 'projects', 'Interior design projects by rhö interior in Lagos.', ''),
-    ('davonne', '/projects/davonne/', 'Project Davonne', 'projects', 'A family living room in Lekki Phase 1, from measured drawing to finished room.', ''),
-    ('davonne-wall', '/projects/davonne/wall/', 'The wall', 'projects', 'Project Davonne: television, shelves, console and concealed light on one wall.', ''),
-    ('davonne-plan', '/projects/davonne/plan/', 'The plan', 'projects', 'Project Davonne: the measured plan.', ''),
     ('services', '/services/', 'Services', 'services', 'Residential, hospitality and commercial interiors, furnishing, styling and consultation.', ''),
     ('process', '/services/process/', 'Process', 'services', 'How a project runs, from brief to handover.', ''),
     ('about', '/about/', 'The story', 'about', 'The idea behind rhö interior.', ''),
@@ -20,6 +16,11 @@ R = [
     ('both', '/about/both/', 'Both', 'about', 'Great interior design is both things at once.', ''),
     ('measure', '/about/measure/', 'The measure', 'about', 'What we call the measure of a room.', 'bleed'),
     ('who', '/about/who-we-are/', 'Who we are', 'about', 'The people behind rhö interior.', ''),
+    ('how', '/about/how-we-work/', 'How we work', 'about', 'A clear brief, a firm plan and a handover on time.', ''),
+    ('projects', '/projects/', 'Projects', 'projects', 'Interior design projects by rhö interior in Lagos.', ''),
+    ('davonne', '/projects/davonne/', 'Project Davonne', 'projects', 'A family living room in Lekki Phase 1, from measured drawing to finished room.', ''),
+    ('davonne-wall', '/projects/davonne/wall/', 'The wall', 'projects', 'Project Davonne: television, shelves, console and concealed light on one wall.', ''),
+    ('davonne-plan', '/projects/davonne/plan/', 'The plan', 'projects', 'Project Davonne: the measured plan.', ''),
     ('contact', '/contact/', 'Begin a project', 'contact', 'Begin a project with rhö interior.', ''),
     ('join', '/contact/mailing-list/', 'Mailing list', 'contact', 'Hear about new projects by rhö interior.', ''),
 ]
