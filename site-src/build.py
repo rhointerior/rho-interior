@@ -19,7 +19,7 @@ R = [
     ('flow', '/about/flow/', 'Flow', 'about', 'How air, light and energy move through an environment.', 'bleed'),
     ('both', '/about/both/', 'Both', 'about', 'Great interior design is both things at once.', ''),
     ('measure', '/about/measure/', 'The measure', 'about', 'What we call the measure of a room.', 'bleed'),
-    ('deborah', '/about/deborah-ahmed/', 'Deborah Ahmed', 'about', 'Deborah Ahmed, Creative Director of rhö interior.', ''),
+    ('who', '/about/who-we-are/', 'Who we are', 'about', 'The people behind rhö interior.', ''),
     ('contact', '/contact/', 'Begin a project', 'contact', 'Begin a project with rhö interior.', ''),
     ('join', '/contact/mailing-list/', 'Mailing list', 'contact', 'Hear about new projects by rhö interior.', ''),
 ]
@@ -60,7 +60,7 @@ if demo:
         if re.match(r'(favicon|apple-touch|rho-logo).*\.(svg|png|ico)$', f): shutil.copy(os.path.join(SITE, f), out)
     open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(finish(open(os.path.join(SITE, '404.html'), encoding='utf-8').read()))
 for i, (name, path, label, sec, desc, look) in enumerate(R):
-    title = 'rhö interior' if name in ('welcome', 'home') else label + ' | rhö interior'
+    title = 'rhö interior' if name in ('welcome', 'home') else ('About us' if name == 'about' else label) + ' | rhö interior'
     h = shell
     for k, v in {'HOME': ' data-home' if name == 'welcome' else '', 'BODY': f' class="{look or "inner"}"', 'FROM': str(max(0, i - 1)),
                  'TITLE': title, 'DESC': desc, 'PATH': path, 'MAIN': read('pages', name + '.html')}.items(): h = h.replace('{{' + k + '}}', v)
