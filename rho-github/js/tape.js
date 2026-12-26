@@ -140,7 +140,7 @@
       if (t.clientX < 18 || t.clientX > W - 18) return;      // leave the browser's own back swipe alone
       if (el.closest && el.closest('input:not([type=range]), textarea, select')) return;
       clearTimeout(rest); finger = true; seen = true;
-      s = { x: t.clientX, y: t.clientY, t: performance.now(), slide: !!(el.closest && el.closest('.compare')), axis: '',
+      s = { x: t.clientX, y: t.clientY, t: performance.now(), slide: !!(el.closest && el.closest('.compare, .job__stage')), axis: '',
             top: window.scrollY <= 2, end: window.scrollY + window.innerHeight >= root.scrollHeight - 3 };
       if (!s.slide) { look(el); wake(); }
     }, { passive: true });
@@ -277,7 +277,7 @@
     } else if (hotK > 0) { hotK = Math.max(0, hotK - dt / 140); busy = true; }
 
     var onDrawing = hot && hot.matches('[data-enlarge] img');
-    if (hotK > 0 && hotRect && !onDrawing && hotText !== 'Enlarge' && !(hot && hot.closest('.nav__group'))) dimension(hotRect, hotText, hotK);
+    if (hotK > 0 && hotRect && !onDrawing && hotText !== 'Enlarge' && !(hot && hot.closest('.nav__group, .job__thumb'))) dimension(hotRect, hotText, hotK);
 
     if (seen && inside && !field) {
       if (down && pull) {

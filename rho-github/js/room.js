@@ -110,6 +110,31 @@
     set(range.value);
   });
 
+  /* ── a project: one page, its parts brought up by the small pictures ── */
+  Array.prototype.slice.call(document.querySelectorAll('[data-job]')).forEach(function (job) {
+    var btns = Array.prototype.slice.call(job.querySelectorAll('[data-show]')), views = Array.prototype.slice.call(job.querySelectorAll('[data-view]')), i = 0, a = null;
+    function show(n, keep) {
+      if (n < 0 || n >= btns.length || n === i) return;
+      job.classList.toggle('is-back', n < i); job.classList.add('is-moved'); i = n;
+      var id = btns[n].dataset.show;
+      btns.forEach(function (b, k) { if (k === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      views.forEach(function (v) { v.classList.toggle('is-on', v.dataset.view === id); });
+      if (!keep) try { history.replaceState(null, '', n ? '#' + id : location.pathname); } catch (e) {}
+    }
+    function fromHash() { btns.forEach(function (b, k) { if ('#' + b.dataset.show === location.hash) show(k, true); }); }
+    btns.forEach(function (b, k) { b.addEventListener('click', function () { show(k); }); });
+    var stage = job.querySelector('.job__stage');
+    stage.addEventListener('touchstart', function (e) {
+      a = e.touches.length === 1 && !e.target.closest('.compare') ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (!a) return;
+      var dx = e.changedTouches[0].clientX - a.x, dy = e.changedTouches[0].clientY - a.y; a = null;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1));
+    });
+    window.addEventListener('hashchange', fromHash); fromHash();
+  });
+
   /* ── moving on: scroll past the end of a page, or use the arrow keys ── */
   var bar = document.querySelector('.bar');
   if (bar) {

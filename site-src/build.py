@@ -19,12 +19,7 @@ R = [
     ('how', '/about/how-we-work/', 'How we work', 'about', 'A clear brief, a firm plan and a handover on time.', ''),
     ('projects', '/projects/', 'Projects', 'projects', 'Interior design projects by rhö interior in Lagos.', ''),
     ('davonne', '/projects/davonne/', 'Project Davonne', 'projects', 'A family living room in Lekki Phase 1, from measured drawing to finished room.', ''),
-    ('davonne-wall', '/projects/davonne/wall/', 'The wall', 'projects', 'Project Davonne: television, shelves, console and concealed light on one wall.', ''),
-    ('davonne-plan', '/projects/davonne/plan/', 'The plan', 'projects', 'Project Davonne: the measured plan.', ''),
     ('jones', '/projects/jones/', 'Project Jones', 'projects', 'A living and dining room: curved seating, dark timber and terracotta.', ''),
-    ('jones-living', '/projects/jones/living/', 'The living area', 'projects', 'Project Jones: the living area and television wall.', ''),
-    ('jones-dining', '/projects/jones/dining/', 'The dining area', 'projects', 'Project Jones: the dining area.', ''),
-    ('jones-palette', '/projects/jones/palette/', 'The palette', 'projects', 'Project Jones: mahogany, earth, terracotta, sand and parchment.', ''),
     ('contact', '/contact/', 'Begin a project', 'contact', 'Begin a project with rhö interior.', ''),
     ('join', '/contact/mailing-list/', 'Mailing list', 'contact', 'Hear about new projects by rhö interior.', ''),
 ]
@@ -34,9 +29,6 @@ def bar(i):
     """The line at the foot of every page: the pages in this section, and the way on."""
     name, path, label, sec = R[i][:4]
     group = [r for r in R if sec and r[3] == sec]
-    if sec == 'projects':   # inside a project, list that project's own pages; on Projects, list the projects
-        job = path.split('/')[2] if path.count('/') > 2 else ''
-        group = [r for r in group if r[1] == '/projects/' or (r[1].split('/')[2] == job if job else r[1].count('/') == 3)]
     links = ''.join(f'<a href="{r[1]}"{" aria-current=page" if r[1] == path else ""}>{r[2]}</a>' for r in group)
     n = [r for r in group if not (sec == 'projects' and r[1] == '/projects/')]
     count = f'<span class="bar__count">{f"{n.index(R[i]) + 1} of {len(n)}" if R[i] in n else f"{len(n)} projects"}</span>' if group else '<span class="bar__hint">Swipe up</span>'
@@ -78,5 +70,9 @@ for i, (name, path, label, sec, desc, look) in enumerate(R):
     if sec: h = h.replace(f'    <a href="/{sec}/">', f'    <a href="/{sec}/" aria-current="{"page" if path == "/" + sec + "/" else "true"}">', 1)
     f = os.path.join(out, path.strip('/'), 'index.html'); os.makedirs(os.path.dirname(f), exist_ok=True)
     open(f, 'w', encoding='utf-8').write(finish(h))
+if demo:   # preview links people may still have open
+    for old, new in (('davonne/wall', 'wall'), ('davonne/plan', 'plan'), ('jones/living', 'living'), ('jones/dining', 'dining'), ('jones/palette', 'palette')):
+        d = os.path.join(out, 'projects', old); os.makedirs(d, exist_ok=True); u = f'{base}projects/{old.split("/")[0]}/#{new}'
+        open(os.path.join(d, 'index.html'), 'w').write(f'<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={u}"><title>rhö interior</title><a href="{u}">Continue</a>')
 if not demo:
     open(os.path.join(SITE, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>https://rhointerior.com{p[1]}</loc></url>\n' for p in PAGES) + '</urlset>\n')
