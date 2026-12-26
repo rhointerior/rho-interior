@@ -31,7 +31,7 @@
         duration: Math.min(1.9, 0.8 + far / 5000),
         easing: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
       });
-      if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+      try { if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); } catch (err) { /* framed page */ }
       if (to) {
         if (!to.hasAttribute('tabindex')) to.setAttribute('tabindex', '-1');
         to.focus({ preventScroll: true });
