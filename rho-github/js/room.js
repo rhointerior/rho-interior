@@ -9,7 +9,7 @@
   var wel = document.getElementById('welcome');
   if (wel) {
     var enter = document.getElementById('enter'), read = document.getElementById('wel-read'), words = wel.querySelector('.wel__in');
-    var tall = window.matchMedia('(max-width: 900px), (orientation: portrait)');
+    var tall = window.matchMedia('(max-width: 900px) and (min-height: 481px), (orientation: portrait)');
     var REST = function () { return tall.matches ? 62 : 58; };
     var x = 100, to = 100, raf = 0, last = 0, leaving = false, ready = false;
 
