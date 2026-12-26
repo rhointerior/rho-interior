@@ -90,6 +90,18 @@
     wake();
   }, { passive: true });
 
+  /* carry the tape across to the next page, so it doesn't vanish between them */
+  window.addEventListener('pagehide', function () {
+    if (seen && inside) try { sessionStorage.setItem('rho-tape', [p.x, p.y, Date.now()].join()); } catch (e) {}
+  });
+  try {
+    var was = (sessionStorage.getItem('rho-tape') || '').split(',').map(Number);
+    if (was.length === 3 && Date.now() - was[2] < 4000) {
+      p.x = was[0]; p.y = was[1]; tail.x = p.x + 12; tail.y = p.y + 12;
+      seen = inside = true; root.classList.add('has-tape'); look(document.elementFromPoint(p.x, p.y));
+    }
+  } catch (e) {}
+
   document.addEventListener('mouseleave', function () { inside = false; wake(); });
   document.addEventListener('mouseenter', function () { inside = true; wake(); });
 

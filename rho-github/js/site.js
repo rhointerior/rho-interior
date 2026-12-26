@@ -2,12 +2,12 @@
   'use strict';
 
   var root = document.documentElement;
+  var home = root.hasAttribute('data-home');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ── navigation: solid bar after the hero, mobile menu, current section ── */
   var nav = document.getElementById('nav');
   var toggle = document.getElementById('menu-toggle');
-  var links = Array.prototype.slice.call(document.querySelectorAll('#menu a:not(.btn)'));
 
   function setMenu(open) {
     nav.classList.toggle('is-open', open);
@@ -23,20 +23,6 @@
     if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
   });
   window.matchMedia('(min-width: 900px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
-
-  if ('IntersectionObserver' in window) {
-    var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        links.forEach(function (a) {
-          if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(function (s) { io.observe(s); });
-  }
 
   /* ── tape measure: 1px = 1mm, travels 1:1 with the page ── */
   var tape = document.getElementById('tape');
@@ -64,7 +50,7 @@
     marker.style.top = (level * 100) + '%';
     reading.classList.toggle('is-above', level > 0.95);
     reading.textContent = ((y + window.innerHeight * level) / 1000).toFixed(2) + ' m';
-    nav.classList.toggle('is-solid', y > window.innerHeight * 0.55);
+    nav.classList.toggle('is-solid', !home || y > window.innerHeight * 0.55);
   }
   function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(frame); } }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -96,31 +82,6 @@
     setTimeout(function () { root.classList.remove('arrival', 'nav-in'); anim.cancel(); }, 5200);
   }
   arrive();
-
-  /* ── selected work: renders projects.js, otherwise the empty plate stays ── */
-  var list = window.RHO_PROJECTS || [];
-  if (list.length) {
-    var grid = document.createElement('div');
-    grid.className = 'projects';
-    list.forEach(function (p) {
-      var fig = document.createElement('figure');
-      fig.className = 'project';
-      var img = document.createElement('img');
-      img.className = 'project__img';
-      img.src = p.image; img.alt = p.alt || p.title; img.loading = 'lazy'; img.decoding = 'async';
-      var title = document.createElement('h3');
-      title.className = 'project__title'; title.textContent = p.title;
-      var meta = document.createElement('p');
-      meta.className = 'project__meta';
-      meta.textContent = [p.type, p.location, p.year].filter(Boolean).join(', ');
-      fig.appendChild(img); fig.appendChild(title); fig.appendChild(meta);
-      grid.appendChild(fig);
-    });
-    document.getElementById('projects').appendChild(grid);
-    var plate = document.getElementById('plate');
-    if (plate) plate.remove();
-  }
-
 
   /* ── drawings: tabs and enlarge ── */
   (function () {
@@ -181,6 +142,7 @@
       if (!form.checkValidity()) { form.reportValidity(); return; }
       var data = new URLSearchParams(new FormData(form));
       var email = form.querySelector('input[type="email"]').value.trim();
+      if (form.dataset.endpoint.indexOf('preview:') === 0) { say('ok', 'This is a preview, so nothing was sent. The form will work on rhointerior.com.'); return; }
       button.disabled = true; say('', 'Sending...');
 
       fetch(form.dataset.endpoint, {

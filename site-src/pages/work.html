@@ -1,0 +1,39 @@
+  <section class="band band--dark" aria-labelledby="work-title">
+    <div class="wrap">
+      <h1 class="display display--xl" id="work-title">Selected work</h1>
+      <div class="rowbody">
+        <a class="feature" href="/work/davonne/">
+          <span class="feature__img"><img src="/work/davonne-elevation.jpg" width="1672" height="941" alt="The Davonne living room: a cream sectional facing a lit TV wall with a floating walnut console, marked with its dimensions." decoding="async"></span>
+          <span class="feature__text">
+            <h2 class="feature__title">Davonne</h2>
+            <span class="feature__meta">Family living room, Lekki Phase 1, Lagos</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--raised" aria-label="More projects">
+    <div class="wrap">
+        <div class="plate" id="plate">
+          <div>
+            <p class="plate__title">More projects are being photographed.</p>
+            <p class="plate__text">They will be published here. Leave your email to hear when they are.</p>
+          </div>
+        </div>
+        <div class="notify">
+          <form class="form" id="notify-form" action="/.netlify/functions/subscribe" method="post" data-endpoint="/.netlify/functions/subscribe" data-ok="You're on the list. A confirmation is on its way to {email}.">
+            <div class="field">
+              <label for="n-name">Your name</label>
+              <input id="n-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+            </div>
+            <div class="field">
+              <label for="n-email">Email</label>
+              <input id="n-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+            </div>
+            <button class="btn" type="submit">Notify me</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+    </div>
+  </section>
