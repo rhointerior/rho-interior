@@ -21,7 +21,7 @@ R = [
     ('davonne', '/projects/davonne/', 'Project Davonne', 'projects', 'A family living room in Lekki Phase 1, from measured drawing to finished room.', ''),
     ('davonne-wall', '/projects/davonne/wall/', 'The wall', 'projects', 'Project Davonne: television, shelves, console and concealed light on one wall.', ''),
     ('davonne-plan', '/projects/davonne/plan/', 'The plan', 'projects', 'Project Davonne: the measured plan.', ''),
-    ('jones', '/projects/jones/', 'Project Jones', 'projects', 'A living and dining room proposal: curved seating, dark timber and terracotta.', ''),
+    ('jones', '/projects/jones/', 'Project Jones', 'projects', 'A living and dining room: curved seating, dark timber and terracotta.', ''),
     ('jones-living', '/projects/jones/living/', 'The living area', 'projects', 'Project Jones: the living area and television wall.', ''),
     ('jones-dining', '/projects/jones/dining/', 'The dining area', 'projects', 'Project Jones: the dining area.', ''),
     ('jones-palette', '/projects/jones/palette/', 'The palette', 'projects', 'Project Jones: mahogany, earth, terracotta, sand and parchment.', ''),
