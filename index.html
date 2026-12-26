@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>rho interior | Interior design, Lagos</title>
+<title>rho interior</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="The measure of a room. Interior design for homes, offices, restaurants and lounges in Lagos, Nigeria.">
 <meta name="theme-color" content="#1A0E08">
@@ -14,10 +14,10 @@
 <link rel="preload" href="/rho-interior/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/rho-interior/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/rho-interior/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/rho-interior/css/site.css">
-<script src="/rho-interior/js/boot.js"></script>
+<link rel="stylesheet" href="/rho-interior/css/site.css?v=9e5f1b4a">
+<script src="/rho-interior/js/boot.js?v=1c19b54a"></script>
 </head>
-<body id="top">
+<body id="top" class="welcome">
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="tape" aria-hidden="true">
@@ -26,124 +26,44 @@
 </div>
 
 <header class="nav" id="nav">
-  <a class="nav__brand" href="/rho-interior/" aria-label="rho interior, home">
+  <a class="nav__brand" href="/rho-interior/home/" aria-label="rho interior, home">
     <img src="/rho-interior/rho-logo-name.svg" width="92" height="58" alt="">
     <span class="nav__descriptor" aria-hidden="true">interior</span>
   </a>
   <nav class="nav__links" id="menu" aria-label="Main">
-    <a href="/rho-interior/about/">About</a>
-    <a href="/rho-interior/services/">Services</a>
     <a href="/rho-interior/work/">Work</a>
+    <a href="/rho-interior/services/">Services</a>
+    <a href="/rho-interior/about/">About</a>
     <a href="/rho-interior/contact/">Contact</a>
-    <a class="btn btn--small" href="/rho-interior/contact/">Begin a project</a>
   </nav>
   <button class="nav__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
 <main id="main">
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__grid" aria-hidden="true"></div>
-    <div class="hero__stage">
+  <section class="hero wel" id="welcome" aria-labelledby="hero-title">
+    <div class="wel__room" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 700px)" srcset="/rho-interior/work/davonne-room-m.jpg">
+        <img src="/rho-interior/work/davonne-room.jpg" width="2400" height="1351" alt="" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="wel__edge" aria-hidden="true"><span class="wel__read" id="wel-read"></span></div>
+    <div class="wel__in">
       <div class="mark" id="mark">
-        <img class="mark__glyph" id="glyph" src="/rho-interior/rho-logomark.svg" width="117" height="170" alt="rho">
+        <img class="mark__glyph" id="glyph" src="/rho-interior/rho-logomark.svg" width="117" height="170" alt="rho interior">
       </div>
-      <h1 class="hero__title" id="hero-title"><span class="sr">rho interior, </span>the measure of a room</h1>
-      <p class="hero__sub">Interior design in Lagos, Nigeria.</p>
-      <p class="hero__actions">
-        <a class="btn" href="/rho-interior/contact/">Begin a project</a>
-        <a class="link" href="/rho-interior/work/">See the work</a>
-      </p>
-    </div>
-  </section>
-
-  <section class="band band--dark intro" aria-labelledby="intro-title">
-    <div class="wrap grid12">
-      <h2 class="display display--l intro__title" id="intro-title">Rho is the Greek letter for density and for flow. We design rooms with both.</h2>
-      <div class="intro__text prose">
-        <p class="lead">Homes, offices, restaurants and lounges with real substance, and room to move, work and breathe in them.</p>
-        <a class="link" href="/rho-interior/about/">About rho interior</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--raised" aria-labelledby="home-work">
-    <div class="wrap">
-      <div class="rowhead">
-        <h2 class="display display--l" id="home-work">Recent work</h2>
-        <a class="link" href="/rho-interior/work/">All work</a>
-      </div>
-      <div class="rowbody">
-        <a class="feature" href="/rho-interior/work/davonne/">
-          <span class="feature__img"><img src="/rho-interior/work/davonne-elevation.jpg" width="1672" height="941" alt="The Davonne living room: a cream sectional facing a lit TV wall with a floating walnut console, marked with its dimensions." decoding="async"></span>
-          <span class="feature__text">
-            <h3 class="feature__title">Davonne</h3>
-            <span class="feature__meta">Family living room, Lekki Phase 1, Lagos</span>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--light" aria-labelledby="home-services">
-    <div class="wrap grid12">
-      <div class="services__head">
-        <h2 class="display display--l" id="home-services">What we design</h2>
-        <a class="link" href="/rho-interior/services/">Services and process</a>
-      </div>
-      <ul class="index">
-        <li><a href="/rho-interior/services/#residential">Residential interiors</a></li>
-        <li><a href="/rho-interior/services/#hospitality">Hospitality and commercial</a></li>
-        <li><a href="/rho-interior/services/#furnishing">Furnishing and styling</a></li>
-        <li><a href="/rho-interior/services/#consultation">Design consultation</a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="band band--dark close" aria-labelledby="close-title">
-    <div class="wrap close__in">
-      <h2 class="display display--l" id="close-title">Have a space in mind?</h2>
-      <p class="close__act"><a class="btn" href="/rho-interior/contact/">Begin a project</a></p>
+      <h1 class="hero__title" id="hero-title">the measure of a room</h1>
+      <p class="hero__actions"><a class="enter" id="enter" href="/rho-interior/home/">Enter</a></p>
     </div>
   </section>
 
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot__grid">
-      <div>
-        <a class="foot__brand" href="/rho-interior/" aria-label="rho interior, home">
-          <img src="/rho-interior/rho-logo-name.svg" width="116" height="73" alt="">
-          <span class="nav__descriptor" aria-hidden="true">interior</span>
-        </a>
-      </div>
-      <nav aria-label="Footer">
-        <p class="foot__title">Explore</p>
-        <ul class="foot__list">
-          <li><a href="/rho-interior/about/">About</a></li>
-          <li><a href="/rho-interior/services/">Services</a></li>
-          <li><a href="/rho-interior/work/">Work</a></li>
-          <li><a href="/rho-interior/contact/">Contact</a></li>
-        </ul>
-      </nav>
-      <div>
-        <p class="foot__title">Contact</p>
-        <ul class="foot__list">
-          <li><a href="mailto:design@rhointerior.com">design@rhointerior.com</a></li>
-          <li>Lagos, Nigeria</li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot__base">
-      <span>&copy; 2026 rho interior. RC 9578123</span>
-      <span>6.5244&deg; N, 3.3792&deg; E</span>
-    </div>
-  </div>
-</footer>
 
-<script src="/rho-interior/js/site.js"></script>
-<script src="/rho-interior/js/lenis.min.js"></script>
-<script src="/rho-interior/js/tape.js"></script>
+<script src="/rho-interior/js/site.js?v=6a6e2922"></script>
+<script src="/rho-interior/js/lenis.min.js?v=6d3bde81"></script>
+<script src="/rho-interior/js/room.js?v=8ac79dfd"></script>
+<script src="/rho-interior/js/tape.js?v=ed629b5e"></script>
 </body>
 </html>

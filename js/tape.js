@@ -66,7 +66,7 @@
   var raf = 0, last = 0;
 
   var SKIP = '.nav__brand, .foot__brand, .mark';
-  var HOT = 'a, button, .views__fig img, summary, label[for]';
+  var HOT = 'a, button, [data-enlarge] img, summary, label[for]';
   var FIELD = 'input:not([type=hidden]), textarea, select';
   var TEXT = 'p, h1, h2, h3, h4, li, dt, dd, figcaption, span, label, img';
 
@@ -214,11 +214,11 @@
     if (hot && !hot.isConnected) hot = null;
     if (hot && !down) {
       hotRect = hot.getBoundingClientRect();
-      hotText = hot.matches('.views__fig img') ? 'Enlarge' : cm(hotRect.width);
+      hotText = hot.matches('[data-enlarge] img') ? 'Enlarge' : cm(hotRect.width);
       if (hotK < 1) { hotK = Math.min(1, hotK + dt / 260); busy = true; }
     } else if (hotK > 0) { hotK = Math.max(0, hotK - dt / 140); busy = true; }
 
-    var onDrawing = hot && hot.matches('.views__fig img');
+    var onDrawing = hot && hot.matches('[data-enlarge] img');
     if (hotK > 0 && hotRect && !onDrawing && hotText !== 'Enlarge') dimension(hotRect, hotText, hotK);
 
     if (seen && inside && !field) {

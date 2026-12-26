@@ -2,7 +2,7 @@
   'use strict';
 
   var root = document.documentElement;
-  var home = root.hasAttribute('data-home');
+  var cover = document.querySelector('.cover');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ── navigation: solid bar after the hero, mobile menu, current section ── */
@@ -50,7 +50,7 @@
     marker.style.top = (level * 100) + '%';
     reading.classList.toggle('is-above', level > 0.95);
     reading.textContent = ((y + window.innerHeight * level) / 1000).toFixed(2) + ' m';
-    nav.classList.toggle('is-solid', !home || y > window.innerHeight * 0.55);
+    nav.classList.toggle('is-solid', !cover || y > window.innerHeight * 0.55);
   }
   function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(frame); } }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -83,48 +83,29 @@
   }
   arrive();
 
-  /* ── drawings: tabs and enlarge ── */
+  /* ── enlarge a drawing ── */
   (function () {
-    var root = document.querySelector('[data-views]');
-    if (!root) return;
-    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-    function show(tab) {
-      tabs.forEach(function (t) {
-        var on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
-        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
-        panel.hidden = !on;
-      });
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { show(t); });
-      t.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; show(n); n.focus();
-      });
-    });
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('[data-enlarge] img'));
+    if (!imgs.length) return;
     var box = document.createElement('dialog');
     box.className = 'lightbox';
-    box.innerHTML = '<button type="button" class="lightbox__close" aria-label="Close">Close</button><img alt="">';
+    box.innerHTML = '<button type="button" class="lightbox__close">Close</button><img alt="">';
     document.body.appendChild(box);
     var big = box.querySelector('img');
-    Array.prototype.slice.call(root.querySelectorAll('.views__fig img')).forEach(function (img) {
+    imgs.forEach(function (img) {
       img.tabIndex = 0; img.setAttribute('role', 'button');
-      function open() { big.src = img.src; big.alt = img.alt; if (box.showModal) box.showModal(); else box.setAttribute('open', ''); }
+      function open() { big.src = img.src; big.alt = img.alt; box.showModal(); }
       img.addEventListener('click', open);
       img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     });
-    box.addEventListener('click', function () { box.close ? box.close() : box.removeAttribute('open'); });
+    box.addEventListener('click', function () { box.close(); });
   })();
 
-  /* ── project photos: a figure with data-src swaps its placeholder for the photo once the file exists in /work ── */
-  Array.prototype.slice.call(document.querySelectorAll('figure.ph[data-src]')).forEach(function (fig) {
+  /* ── finished photo: once /work/davonne-finished.jpg exists it replaces the render ── */
+  Array.prototype.slice.call(document.querySelectorAll('img[data-final]')).forEach(function (img) {
     var probe = new Image();
-    probe.onload = function () {
-      var img = document.createElement('img');
-      img.src = fig.dataset.src; img.alt = fig.dataset.alt || ''; img.decoding = 'async'; img.loading = 'lazy';
-      fig.innerHTML = ''; fig.appendChild(img); fig.classList.add('is-photo');
-    };
-    probe.src = fig.dataset.src;
+    probe.onload = function () { img.src = probe.src; };
+    probe.src = img.dataset.final;
   });
 
   /* ── forms ── */
