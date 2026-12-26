@@ -28,7 +28,7 @@
 <link rel="preload" href="/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=4912ed5d">
+<link rel="stylesheet" href="/css/site.css?v=c66ccd32">
 <script src="/js/boot.js?v=1c19b54a"></script>
 <script type="application/ld+json">
 {
@@ -68,28 +68,54 @@
 
 <main id="main">
 
-  <section class="band band--dark" id="studio" aria-labelledby="studio-title">
-    <div class="wrap grid12">
-      <h1 class="display display--xl studio__title" id="studio-title">Substance, and room to breathe.</h1>
-      <div class="prose studio__intro">
-        <p class="lead">rhö is ρ, the Greek letter physicists use in two ways. In the study of matter it measures density: how much substance fills a space. In fluid dynamics it describes flow: how air, light and energy move through one.</p>
+  <section class="band band--dark story" aria-labelledby="story-title">
+    <div class="wrap story__open">
+      <div>
+        <h1 class="display display--xl" id="story-title">rhö interior</h1>
+        <p class="statement story__first">rhö is ρ, the Greek symbol physicists use in two distinct ways.</p>
       </div>
-      <div class="pair">
-        <div class="pair__item">
+      <img class="story__glyph" src="/rho-logomark.svg" width="117" height="170" alt="">
+    </div>
+  </section>
+
+  <section class="band band--raised" aria-label="Density and flow">
+    <div class="wrap fields">
+      <figure class="fieldset">
+        <canvas class="fieldset__c" data-field="density" aria-hidden="true"></canvas>
+        <figcaption>
           <h2 class="pair__title">Density</h2>
-          <p>Materials with history. Proportions that hold. Decisions made with enough intention that a room carries weight even when it is empty.</p>
-        </div>
-        <div class="pair__item">
+          <p>In the study of matter, ρ measures density: how much substance occupies a space.</p>
+        </figcaption>
+      </figure>
+      <figure class="fieldset">
+        <canvas class="fieldset__c" data-field="flow" aria-hidden="true"></canvas>
+        <figcaption>
           <h2 class="pair__title">Flow</h2>
-          <p>How you move through a room, where the morning light lands, and how a conversation opens up or quiets down depending on where you sit.</p>
-        </div>
-      </div>
+          <p>In fluid dynamics, ρ governs flow: how air, light, and energy move through an environment.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band band--light" aria-labelledby="both-title">
+    <div class="wrap grid12">
+      <h2 class="display display--l both__title" id="both-title">Great interior design is both things at once.</h2>
+      <p class="both__a">A room needs substance. Materials with history. Proportions that hold. Decisions made with enough intention that the space carries weight even when it's empty.</p>
+      <p class="both__b">But a room also needs to breathe: to guide how you move through it, where light lands in the morning, how a conversation opens up or quiets down depending on where you're sitting.</p>
     </div>
   </section>
 
   <div class="strip"><img src="/projects/davonne-wide.jpg" width="2200" height="788" alt="" loading="lazy"></div>
 
-  <section class="band band--dark" aria-labelledby="founder-name">
+  <section class="band band--dark" aria-label="The measure of a room">
+    <div class="wrap measure">
+      <p class="display display--l">The density that gives a space meaning.</p>
+      <p class="display display--l measure__b">The flow that makes it feel alive.</p>
+      <p class="measure__c">This is what we call the measure of a room.</p>
+    </div>
+  </section>
+
+  <section class="band band--raised" aria-labelledby="founder-name">
     <div class="wrap">
       <div class="founder">
         <figure class="founder__photo"><img src="/about/rho-creative-director.jpg" width="1199" height="1312" alt="Deborah Ahmed, Creative Director of rhö interior." loading="lazy"></figure>
@@ -109,6 +135,8 @@
   <a class="next" href="/contact/">
     <span class="wrap next__in"><span class="next__label">Next</span><span class="next__title">Begin a project</span></span>
   </a>
+
+<script src="/js/story.js?v=78dc8e1a" defer></script>
 
 </main>
 
