@@ -35,15 +35,15 @@ exports.handler = async (event) => {
 
   // Logo images hosted on Netlify — externally referenced so Gmail renders them
   const BASE = 'https://scintillating-stardust-2f35e7.netlify.app';
-  const wordmarkImg = `<img src="${BASE}/rho-email-wordmark.png" width="174" height="86" alt="rho" style="display:block;border:0;">`;
-  const logomarkImg = `<img src="${BASE}/rho-email-logomark-parchment.png" width="62" height="83" alt="rho" style="display:block;border:0;">`;
+  const wordmarkImg = `<img src="${BASE}/rho-email-wordmark.png" width="174" height="86" alt="rhö" style="display:block;border:0;">`;
+  const logomarkImg = `<img src="${BASE}/rho-email-logomark-parchment.png" width="62" height="83" alt="rhö" style="display:block;border:0;">`;
 
   const confirmationHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>rho interior</title>
+<title>rhö interior</title>
 </head>
 <body style="margin:0;padding:0;background-color:#1A0E08;">
 
@@ -81,7 +81,7 @@ exports.handler = async (event) => {
         <tr>
           <td style="padding:36px 40px 36px;">
             <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.85;color:#F0E0CC;">Dear ${esc(name)},</p>
-            <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.85;color:#F0E0CC;">Thank you for your interest in <em>rho interior</em>. We are delighted to have you on our list and will write when there is news from the studio, starting with the opening of our portfolio.</p>
+            <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.85;color:#F0E0CC;">Thank you for your interest in <em>rhö interior</em>. We are delighted to have you on our list and will write when there is news from the studio, starting with the opening of our portfolio.</p>
             <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.85;color:#F0E0CC;">Until then, we look forward to welcoming you into a world of considered design.</p>
           </td>
         </tr>
@@ -124,7 +124,7 @@ exports.handler = async (event) => {
 
   // Send confirmation to subscriber
   const confirmResult = await brevoPost('/v3/smtp/email', {
-    sender: { name: 'rho interior', email: 'design@rhointerior.com' },
+    sender: { name: 'rhö interior', email: 'design@rhointerior.com' },
     to: [{ email, name }],
     subject: "You're on the list! 🎉",
     htmlContent: confirmationHtml
@@ -132,8 +132,8 @@ exports.handler = async (event) => {
 
   // Send internal notification
   await brevoPost('/v3/smtp/email', {
-    sender: { name: 'rho interior form', email: 'design@rhointerior.com' },
-    to: [{ email: 'design@rhointerior.com', name: 'rho interior' }],
+    sender: { name: 'rhö interior form', email: 'design@rhointerior.com' },
+    to: [{ email: 'design@rhointerior.com', name: 'rhö interior' }],
     subject: `New subscriber: ${name} <${email}>`,
     htmlContent: internalHtml
   });

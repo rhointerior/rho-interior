@@ -2,7 +2,7 @@
 // The API key lives in the Netlify environment variable BREVO_API_KEY, never in this file.
 const https = require('https');
 
-const STUDIO = { email: 'design@rhointerior.com', name: 'rho interior' };
+const STUDIO = { email: 'design@rhointerior.com', name: 'rhö interior' };
 const TYPES = ['Residential interior', 'Hospitality or commercial', 'Furnishing and styling', 'Design consultation', 'Not sure yet'];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -56,7 +56,7 @@ exports.handler = async (event) => {
 
   const row = (k, v) => `<tr><td style="padding:6px 16px 6px 0;color:#8C7B5E;vertical-align:top;white-space:nowrap;">${k}</td><td style="padding:6px 0;">${v}</td></tr>`;
   const html = `<div style="font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#1A0E08;">
-<p style="margin:0 0 16px;">New enquiry from the rho interior website.</p>
+<p style="margin:0 0 16px;">New enquiry from the rhö interior website.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px;">
 ${row('Name', esc(name))}${row('Email', `<a href="mailto:${esc(email)}">${esc(email)}</a>`)}${phone ? row('Phone', esc(phone)) : ''}${row('Project', esc(type))}${location ? row('Location', esc(location)) : ''}
 </table>
@@ -66,7 +66,7 @@ ${row('Name', esc(name))}${row('Email', `<a href="mailto:${esc(email)}">${esc(em
 
   try {
     const res = await brevoPost('/v3/smtp/email', {
-      sender: { name: 'rho interior website', email: STUDIO.email },
+      sender: { name: 'rhö interior website', email: STUDIO.email },
       to: [STUDIO],
       replyTo: { email, name },
       subject: oneLine(`New enquiry: ${name}, ${type}`),
