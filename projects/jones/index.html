@@ -14,10 +14,10 @@
 <link rel="preload" href="/rho-interior/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/rho-interior/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/rho-interior/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/rho-interior/css/site.css?v=cdff81c8">
+<link rel="stylesheet" href="/rho-interior/css/site.css?v=799be5fd">
 <script src="/rho-interior/js/boot.js?v=1c19b54a"></script>
 </head>
-<body id="top" class="inner" data-from="14">
+<body id="top" class="inner" data-from="12">
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="tape" aria-hidden="true">
@@ -61,14 +61,19 @@
 <main id="main">
 
   <section class="screen screen--case" aria-labelledby="t">
-    <div class="ba">
-      <div class="ba__text">
-        <h1 class="case__title" id="t">Project Jones</h1>
-        <dl class="facts">
+    <div class="job" data-job>
+      <h1 class="case__title job__title" id="t">Project Jones</h1>
+      <div class="job__text">
+        <div class="job__view is-on" data-view="room"><dl class="facts">
           <div><dt>Space</dt><dd>Living and dining room</dd></div>
           <div><dt>Scope</dt><dd>Furniture, lighting, TV wall</dd></div>
-        </dl>
+        </dl></div>
+        <div class="job__view" data-view="living"><h2>A curve to gather around.</h2><p>A curved cream sofa faces two terracotta chairs. Behind them, dark timber slats turn a lit curve around the television.</p></div>
+        <div class="job__view" data-view="dining"><h2>Two rooms that read as&nbsp;one.</h2><p>The dining area carries the palette on: a round timber table on a fluted base, cream upholstered chairs and a single pendant, open to the living area.</p></div>
+        <div class="job__view" data-view="palette"><h2>The palette</h2><p>Soft neutrals and walnut-toned timber, with terracotta where the eye should land.</p></div>
       </div>
+      <div class="job__stage">
+        <div class="job__view is-on" data-view="room">
       <div class="compare compare--living" data-compare>
         <img class="compare__a" src="/rho-interior/projects/jones-living-before.jpg" width="1152" height="1536" alt="The living room as it is now.">
         <img class="compare__b" src="/rho-interior/projects/jones-living-after.jpg" width="1152" height="1536" alt="The living room as designed by rhö interior.">
@@ -77,15 +82,47 @@
         <span class="compare__tag compare__tag--a" aria-hidden="true">Before</span>
         <span class="compare__tag compare__tag--b" aria-hidden="true">New design</span>
       </div>
+
+        </div>
+        <div class="job__view" data-view="living">
+      <div class="case__img"><img src="/rho-interior/projects/jones-room.jpg" width="2200" height="1238" alt="The Project Jones living and dining room: a curved cream sofa, two terracotta chairs and a round table in front of a dark timber television wall, with a round dining table beyond."></div>
+        </div>
+        <div class="job__view" data-view="dining">
+      <div class="compare compare--dining" data-compare>
+        <img class="compare__a" src="/rho-interior/projects/jones-dining-before.jpg" width="1152" height="1210" alt="The dining area as it is now.">
+        <img class="compare__b" src="/rho-interior/projects/jones-dining-after.jpg" width="975" height="1024" alt="The dining area as designed by rhö interior.">
+        <span class="compare__edge" aria-hidden="true"></span>
+        <input class="compare__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Move between the current room and the new design">
+        <span class="compare__tag compare__tag--a" aria-hidden="true">Before</span>
+        <span class="compare__tag compare__tag--b" aria-hidden="true">New design</span>
+      </div>
+
+        </div>
+        <div class="job__view" data-view="palette">
+      <ul class="tones">
+        <li class="tone" style="background:#25130D"><span class="tone__name">Mahogany</span><span class="tone__use">Slatted wall, console, dining table</span></li>
+        <li class="tone" style="background:#98704F"><span class="tone__name">Earth</span><span class="tone__use">Curtains and rug</span></li>
+        <li class="tone tone--dark" style="background:#C7794C"><span class="tone__name">Terracotta</span><span class="tone__use">Chairs, cushions and throw</span></li>
+        <li class="tone tone--dark" style="background:#E5CEB1"><span class="tone__name">Sand</span><span class="tone__use">Sofa and dining chairs</span></li>
+        <li class="tone tone--dark" style="background:#F2E2CE"><span class="tone__name">Parchment</span><span class="tone__use">Walls and ceiling</span></li>
+      </ul>
+        </div>
+      </div>
+      <div class="job__thumbs" role="group" aria-label="Parts of Project Jones">
+        <button class="job__thumb" type="button" data-show="room" aria-current=true><img src="/rho-interior/projects/thumb-jroom.jpg" width="330" height="220" alt=""><span>The room</span></button>
+        <button class="job__thumb" type="button" data-show="living"><img src="/rho-interior/projects/thumb-living.jpg" width="330" height="220" alt=""><span>The living area</span></button>
+        <button class="job__thumb" type="button" data-show="dining"><img src="/rho-interior/projects/thumb-dining.jpg" width="330" height="220" alt=""><span>The dining area</span></button>
+        <button class="job__thumb" type="button" data-show="palette"><b class="job__bars" aria-hidden="true"><i style="background:#25130D"></i><i style="background:#98704F"></i><i style="background:#C7794C"></i><i style="background:#E5CEB1"></i><i style="background:#F2E2CE"></i></b><span>The palette</span></button>
+      </div>
     </div>
-    <nav class="bar" aria-label="Pages" data-prev="/rho-interior/projects/davonne/plan/" data-prev-name="The plan"><div class="wrap bar__in"><div class="bar__list"><a href="/rho-interior/projects/">Projects</a><a href="/rho-interior/projects/jones/" aria-current=page>Project Jones</a><a href="/rho-interior/projects/jones/living/">The living area</a><a href="/rho-interior/projects/jones/dining/">The dining area</a><a href="/rho-interior/projects/jones/palette/">The palette</a></div><span class="bar__count">1 of 4</span><a class="bar__next" rel="next" href="/rho-interior/projects/jones/living/"><span>Next</span>The living area</a></div></nav>
+    <nav class="bar" aria-label="Pages" data-prev="/rho-interior/projects/davonne/" data-prev-name="Project Davonne"><div class="wrap bar__in"><div class="bar__list"><a href="/rho-interior/projects/">Projects</a><a href="/rho-interior/projects/davonne/">Project Davonne</a><a href="/rho-interior/projects/jones/" aria-current=page>Project Jones</a></div><span class="bar__count">2 of 2</span><a class="bar__next" rel="next" href="/rho-interior/contact/"><span>Next</span>Begin a project</a></div></nav>
   </section>
 
 </main>
 
 <script src="/rho-interior/js/site.js?v=1cadb703"></script>
 <script src="/rho-interior/js/lenis.min.js?v=6d3bde81"></script>
-<script src="/rho-interior/js/room.js?v=7e8cd49a"></script>
-<script src="/rho-interior/js/tape.js?v=141da18d"></script>
+<script src="/rho-interior/js/room.js?v=146911e2"></script>
+<script src="/rho-interior/js/tape.js?v=33439dd9"></script>
 </body>
 </html>
