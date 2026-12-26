@@ -17,10 +17,10 @@
 
   /* long loose waves: the shape turns over from line to line, so one rises where a lower one dips.
      The turn is slow enough that lines pinch and open but never cross. The pointer parts them. */
-  function flow(g, w, h, fx, fy, t) {
+  function flow(g, w, h, fx, fy, t, over) {
     var gap = Math.max(12, Math.min(22, h / 32)), R = Math.min(w, h) * 0.13, L = Math.min(w, h) * 1.15;
     var A = h * 0.068, B = h * 0.022, k = 6.283 / L;
-    g.lineWidth = 1.3;
+    g.lineWidth = over ? 1.7 : 1.3;
     for (var y = -h * 0.12, n = 0; y < h * 1.12; y += gap, n++) {
       var p = y / h * 9.8 + 2.5, q = y / h * 7 - 1, close = Math.max(0, 1 - Math.abs(y - fy) / (h * 0.3));
       g.beginPath();
@@ -31,8 +31,8 @@
       }
       g.setLineDash([210 + (n * 67) % 170, 14]);
       g.lineDashOffset = -(t * (0.035 + 0.04 * close) + n * 97);
-      g.strokeStyle = close > 0.4 ? '#C87848' : '#F0E0CC';
-      g.globalAlpha = 0.32 + 0.6 * close; g.stroke();
+      g.strokeStyle = over || close > 0.4 ? '#C87848' : '#F0E0CC';
+      g.globalAlpha = over ? 1 : 0.32 + 0.6 * close; g.stroke();
     }
     g.setLineDash([]); g.globalAlpha = 1;
   }
@@ -40,14 +40,24 @@
   Array.prototype.slice.call(document.querySelectorAll('canvas[data-field]')).forEach(function (cv) {
     var g = cv.getContext('2d'); if (!g) return;
     var paint = cv.dataset.field === 'density' ? density : flow;
+    /* the same lines again, in front of the word only: the canvas blends as "darken", so they show on the pale letters and nowhere else */
+    var top = cv.closest('.screen') && cv.closest('.screen').querySelector('.flow-over'), word = top && document.getElementById('t'), o = top && top.getContext('2d'), box = null;
     var w = 0, h = 0, f = { x: 0.62, y: 0.4 }, aim = null, raf = 0, seen = false, last = 0;
     function draw(t) {
       g.clearRect(0, 0, w, h); paint(g, w, h, f.x * w, f.y * h, t);
+      if (!o || !box) return;
+      o.clearRect(0, 0, w, h); o.save(); o.beginPath(); o.rect(box.x, box.y, box.w, box.h); o.clip();
+      flow(o, w, h, f.x * w, f.y * h, t, true); o.restore();
     }
     function size() {
       var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = r.width; h = r.height; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      g.setTransform(dpr, 0, 0, dpr, 0, 0); draw(last);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (o) {
+        var b = word.getBoundingClientRect(); box = { x: b.left - r.left - 10, y: b.top - r.top - 24, w: b.width + 20, h: b.height + 24 };
+        top.width = cv.width; top.height = cv.height; o.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      draw(last);
     }
     function loop(t) {
       raf = 0;
@@ -70,5 +80,6 @@
     new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; wake(); }).observe(cv);
     document.addEventListener('visibilitychange', wake);
     new ResizeObserver(size).observe(cv); size();
+    if (o && document.fonts) document.fonts.ready.then(size);
   });
 })();
