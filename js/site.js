@@ -101,7 +101,7 @@
     box.addEventListener('click', function () { box.close(); });
   })();
 
-  /* ── finished photo: once /work/davonne-finished.jpg exists it replaces the render ── */
+  /* ── finished photo: once /projects/davonne-finished.jpg exists it replaces the render ── */
   Array.prototype.slice.call(document.querySelectorAll('img[data-final]')).forEach(function (img) {
     var probe = new Image();
     probe.onload = function () { img.src = probe.src; };
