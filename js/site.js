@@ -2,7 +2,8 @@
   'use strict';
 
   var root = document.documentElement;
-  var cover = document.querySelector('.cover');
+  var bleed = document.body.classList.contains('bleed');
+  var from = Number(document.body.dataset.from || 0); // the ruler runs on: each page starts a metre further along
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ── navigation: solid bar after the hero, mobile menu, current section ── */
@@ -35,10 +36,10 @@
     var h = Math.max(document.documentElement.scrollHeight, window.innerHeight);
     tape.style.height = h + 'px';
     Array.prototype.slice.call(tape.querySelectorAll('.tape__n')).forEach(function (n) { n.remove(); });
-    for (var m = 1; m * 1000 < h; m++) {
+    for (var m = from ? 0 : 1; m * 1000 < h; m++) {
       var n = document.createElement('span');
       n.className = 'tape__n';
-      n.textContent = m + ' m';
+      n.textContent = (m + from) + ' m';
       n.style.top = (m * 1000 + 8) + 'px';
       tape.appendChild(n);
     }
@@ -49,8 +50,8 @@
     tape.style.transform = 'translate3d(0,' + (-y) + 'px,0)';
     marker.style.top = (level * 100) + '%';
     reading.classList.toggle('is-above', level > 0.95);
-    reading.textContent = ((y + window.innerHeight * level) / 1000).toFixed(2) + ' m';
-    nav.classList.toggle('is-solid', !cover || y > window.innerHeight * 0.55);
+    reading.textContent = (from + (y + window.innerHeight * level) / 1000).toFixed(2) + ' m';
+    nav.classList.toggle('is-solid', !bleed || y > window.innerHeight * 0.55);
   }
   function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(frame); } }
   window.addEventListener('scroll', onScroll, { passive: true });
