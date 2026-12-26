@@ -28,8 +28,8 @@
 <link rel="preload" href="/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css">
-<script src="/js/boot.js"></script>
+<link rel="stylesheet" href="/css/site.css?v=9e5f1b4a">
+<script src="/js/boot.js?v=1c19b54a"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,16 +53,15 @@
 </div>
 
 <header class="nav" id="nav">
-  <a class="nav__brand" href="/" aria-label="rho interior, home">
+  <a class="nav__brand" href="/home/" aria-label="rho interior, home">
     <img src="/rho-logo-name.svg" width="92" height="58" alt="">
     <span class="nav__descriptor" aria-hidden="true">interior</span>
   </a>
   <nav class="nav__links" id="menu" aria-label="Main">
-    <a href="/about/">About</a>
-    <a href="/services/">Services</a>
     <a href="/work/" aria-current="page">Work</a>
+    <a href="/services/">Services</a>
+    <a href="/about/">About</a>
     <a href="/contact/">Contact</a>
-    <a class="btn btn--small" href="/contact/">Begin a project</a>
   </nav>
   <button class="nav__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
@@ -71,28 +70,22 @@
 
   <section class="band band--dark" aria-labelledby="work-title">
     <div class="wrap">
-      <h1 class="display display--xl" id="work-title">Selected work</h1>
-      <div class="rowbody">
-        <a class="feature" href="/work/davonne/">
-          <span class="feature__img"><img src="/work/davonne-elevation.jpg" width="1672" height="941" alt="The Davonne living room: a cream sectional facing a lit TV wall with a floating walnut console, marked with its dimensions." decoding="async"></span>
-          <span class="feature__text">
-            <h2 class="feature__title">Davonne</h2>
-            <span class="feature__meta">Family living room, Lekki Phase 1, Lagos</span>
-          </span>
-        </a>
-      </div>
+      <h1 class="display display--xl" id="work-title">Work</h1>
+      <a class="project" href="/work/davonne/">
+        <span class="project__img"><img src="/work/davonne-room.jpg" width="2400" height="1351" alt="The Davonne living room: a cream sectional facing a textured wall washed with warm light, with a floating walnut console, shelves and television."></span>
+        <span class="project__row">
+          <h2 class="project__title">Davonne</h2>
+          <span class="project__meta">Family living room</span>
+          <span class="project__meta">Lekki Phase 1, Lagos</span>
+        </span>
+      </a>
     </div>
   </section>
 
-  <section class="band band--raised" aria-label="More projects">
-    <div class="wrap">
-        <div class="plate" id="plate">
-          <div>
-            <p class="plate__title">More projects are being photographed.</p>
-            <p class="plate__text">They will be published here. Leave your email to hear when they are.</p>
-          </div>
-        </div>
-        <div class="notify">
+  <section class="band band--raised band--slim" aria-labelledby="news-title">
+    <div class="wrap grid12">
+      <h2 class="news__title" id="news-title">New projects, sent to you as they are completed.</h2>
+      <div class="news__form">
           <form class="form" id="notify-form" action="/.netlify/functions/subscribe" method="post" data-endpoint="/.netlify/functions/subscribe" data-ok="You're on the list. A confirmation is on its way to {email}.">
             <div class="field">
               <label for="n-name">Your name</label>
@@ -105,47 +98,35 @@
             <button class="btn" type="submit">Notify me</button>
             <p class="form__status" role="status" aria-live="polite"></p>
           </form>
-        </div>
+      </div>
     </div>
   </section>
+
+  <a class="next" href="/services/">
+    <span class="wrap next__in"><span class="next__label">Next</span><span class="next__title">Services</span></span>
+  </a>
 
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot__grid">
-      <div>
-        <a class="foot__brand" href="/" aria-label="rho interior, home">
-          <img src="/rho-logo-name.svg" width="116" height="73" alt="">
-          <span class="nav__descriptor" aria-hidden="true">interior</span>
-        </a>
-      </div>
-      <nav aria-label="Footer">
-        <p class="foot__title">Explore</p>
-        <ul class="foot__list">
-          <li><a href="/about/">About</a></li>
-          <li><a href="/services/">Services</a></li>
-          <li><a href="/work/">Work</a></li>
-          <li><a href="/contact/">Contact</a></li>
-        </ul>
-      </nav>
-      <div>
-        <p class="foot__title">Contact</p>
-        <ul class="foot__list">
-          <li><a href="mailto:design@rhointerior.com">design@rhointerior.com</a></li>
-          <li>Lagos, Nigeria</li>
-        </ul>
-      </div>
+    <div class="foot__row">
+      <a class="foot__brand" href="/home/" aria-label="rho interior, home">
+        <img src="/rho-logo-name.svg" width="116" height="73" alt="">
+        <span class="nav__descriptor" aria-hidden="true">interior</span>
+      </a>
+      <a class="foot__mail" href="mailto:design@rhointerior.com">design@rhointerior.com</a>
     </div>
     <div class="foot__base">
       <span>&copy; 2026 rho interior. RC 9578123</span>
-      <span>6.5244&deg; N, 3.3792&deg; E</span>
+      <span>Lagos, Nigeria</span>
     </div>
   </div>
 </footer>
 
-<script src="/js/site.js"></script>
-<script src="/js/lenis.min.js"></script>
-<script src="/js/tape.js"></script>
+<script src="/js/site.js?v=6a6e2922"></script>
+<script src="/js/lenis.min.js?v=6d3bde81"></script>
+<script src="/js/room.js?v=8ac79dfd"></script>
+<script src="/js/tape.js?v=ed629b5e"></script>
 </body>
 </html>

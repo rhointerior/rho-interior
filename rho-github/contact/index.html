@@ -28,8 +28,8 @@
 <link rel="preload" href="/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css">
-<script src="/js/boot.js"></script>
+<link rel="stylesheet" href="/css/site.css?v=9e5f1b4a">
+<script src="/js/boot.js?v=1c19b54a"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,16 +53,15 @@
 </div>
 
 <header class="nav" id="nav">
-  <a class="nav__brand" href="/" aria-label="rho interior, home">
+  <a class="nav__brand" href="/home/" aria-label="rho interior, home">
     <img src="/rho-logo-name.svg" width="92" height="58" alt="">
     <span class="nav__descriptor" aria-hidden="true">interior</span>
   </a>
   <nav class="nav__links" id="menu" aria-label="Main">
-    <a href="/about/">About</a>
-    <a href="/services/">Services</a>
     <a href="/work/">Work</a>
+    <a href="/services/">Services</a>
+    <a href="/about/">About</a>
     <a href="/contact/" aria-current="page">Contact</a>
-    <a class="btn btn--small" href="/contact/">Begin a project</a>
   </nav>
   <button class="nav__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
@@ -132,39 +131,23 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot__grid">
-      <div>
-        <a class="foot__brand" href="/" aria-label="rho interior, home">
-          <img src="/rho-logo-name.svg" width="116" height="73" alt="">
-          <span class="nav__descriptor" aria-hidden="true">interior</span>
-        </a>
-      </div>
-      <nav aria-label="Footer">
-        <p class="foot__title">Explore</p>
-        <ul class="foot__list">
-          <li><a href="/about/">About</a></li>
-          <li><a href="/services/">Services</a></li>
-          <li><a href="/work/">Work</a></li>
-          <li><a href="/contact/">Contact</a></li>
-        </ul>
-      </nav>
-      <div>
-        <p class="foot__title">Contact</p>
-        <ul class="foot__list">
-          <li><a href="mailto:design@rhointerior.com">design@rhointerior.com</a></li>
-          <li>Lagos, Nigeria</li>
-        </ul>
-      </div>
+    <div class="foot__row">
+      <a class="foot__brand" href="/home/" aria-label="rho interior, home">
+        <img src="/rho-logo-name.svg" width="116" height="73" alt="">
+        <span class="nav__descriptor" aria-hidden="true">interior</span>
+      </a>
+      <a class="foot__mail" href="mailto:design@rhointerior.com">design@rhointerior.com</a>
     </div>
     <div class="foot__base">
       <span>&copy; 2026 rho interior. RC 9578123</span>
-      <span>6.5244&deg; N, 3.3792&deg; E</span>
+      <span>Lagos, Nigeria</span>
     </div>
   </div>
 </footer>
 
-<script src="/js/site.js"></script>
-<script src="/js/lenis.min.js"></script>
-<script src="/js/tape.js"></script>
+<script src="/js/site.js?v=6a6e2922"></script>
+<script src="/js/lenis.min.js?v=6d3bde81"></script>
+<script src="/js/room.js?v=8ac79dfd"></script>
+<script src="/js/tape.js?v=ed629b5e"></script>
 </body>
 </html>

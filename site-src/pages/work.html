@@ -1,27 +1,21 @@
   <section class="band band--dark" aria-labelledby="work-title">
     <div class="wrap">
-      <h1 class="display display--xl" id="work-title">Selected work</h1>
-      <div class="rowbody">
-        <a class="feature" href="/work/davonne/">
-          <span class="feature__img"><img src="/work/davonne-elevation.jpg" width="1672" height="941" alt="The Davonne living room: a cream sectional facing a lit TV wall with a floating walnut console, marked with its dimensions." decoding="async"></span>
-          <span class="feature__text">
-            <h2 class="feature__title">Davonne</h2>
-            <span class="feature__meta">Family living room, Lekki Phase 1, Lagos</span>
-          </span>
-        </a>
-      </div>
+      <h1 class="display display--xl" id="work-title">Work</h1>
+      <a class="project" href="/work/davonne/">
+        <span class="project__img"><img src="/work/davonne-room.jpg" width="2400" height="1351" alt="The Davonne living room: a cream sectional facing a textured wall washed with warm light, with a floating walnut console, shelves and television."></span>
+        <span class="project__row">
+          <h2 class="project__title">Davonne</h2>
+          <span class="project__meta">Family living room</span>
+          <span class="project__meta">Lekki Phase 1, Lagos</span>
+        </span>
+      </a>
     </div>
   </section>
 
-  <section class="band band--raised" aria-label="More projects">
-    <div class="wrap">
-        <div class="plate" id="plate">
-          <div>
-            <p class="plate__title">More projects are being photographed.</p>
-            <p class="plate__text">They will be published here. Leave your email to hear when they are.</p>
-          </div>
-        </div>
-        <div class="notify">
+  <section class="band band--raised band--slim" aria-labelledby="news-title">
+    <div class="wrap grid12">
+      <h2 class="news__title" id="news-title">New projects, sent to you as they are completed.</h2>
+      <div class="news__form">
           <form class="form" id="notify-form" action="/.netlify/functions/subscribe" method="post" data-endpoint="/.netlify/functions/subscribe" data-ok="You're on the list. A confirmation is on its way to {email}.">
             <div class="field">
               <label for="n-name">Your name</label>
@@ -34,6 +28,10 @@
             <button class="btn" type="submit">Notify me</button>
             <p class="form__status" role="status" aria-live="polite"></p>
           </form>
-        </div>
+      </div>
     </div>
   </section>
+
+  <a class="next" href="/services/">
+    <span class="wrap next__in"><span class="next__label">Next</span><span class="next__title">Services</span></span>
+  </a>
