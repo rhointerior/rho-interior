@@ -5,7 +5,7 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function density(g, w, h, fx, fy) {
-    var gap = Math.max(11, w / 46), s = w * 0.24;
+    var gap = Math.max(12, Math.min(20, w / 46)), s = Math.min(w, h) * 0.36;
     for (var y = gap / 2; y < h; y += gap) for (var x = gap / 2; x < w; x += gap) {
       var dx = fx - x, dy = fy - y, near = Math.exp(-(dx * dx + dy * dy) / (2 * s * s)), k = 0.66 * near;
       g.globalAlpha = 0.3 + 0.7 * near;
@@ -16,7 +16,7 @@
   }
 
   function flow(g, w, h, fx, fy, t) {
-    var gap = Math.max(10, h / 30), R = w * 0.15;
+    var gap = Math.max(11, Math.min(20, h / 34)), R = Math.min(w, h) * 0.17;
     g.lineWidth = 1.2;
     for (var y = gap / 2, n = 0; y < h; y += gap, n++) {
       var d = y - fy, side = d < 0 ? -1 : 1, close = Math.max(0, 1 - Math.abs(d) / (R * 2.2));
@@ -37,7 +37,7 @@
   Array.prototype.slice.call(document.querySelectorAll('canvas[data-field]')).forEach(function (cv) {
     var g = cv.getContext('2d'); if (!g) return;
     var paint = cv.dataset.field === 'density' ? density : flow;
-    var w = 0, h = 0, f = { x: 0.5, y: 0.5 }, aim = null, raf = 0, seen = false, last = 0;
+    var w = 0, h = 0, f = { x: 0.62, y: 0.4 }, aim = null, raf = 0, seen = false, last = 0;
     function draw(t) {
       g.clearRect(0, 0, w, h); paint(g, w, h, f.x * w, f.y * h, t);
     }
@@ -49,19 +49,20 @@
     function loop(t) {
       raf = 0;
       var dt = Math.min(48, t - last || 16); last = t;
-      var to = aim || { x: 0.5 + 0.2 * Math.sin(t / 2600), y: 0.5 + 0.16 * Math.cos(t / 3400) };
+      var to = aim || { x: 0.6 + 0.2 * Math.sin(t / 2600), y: 0.38 + 0.12 * Math.cos(t / 3400) };
       var e = 1 - Math.exp(-dt / (aim ? 160 : 700));
       f.x += (to.x - f.x) * e; f.y += (to.y - f.y) * e;
       draw(t);
       if (seen && !document.hidden) raf = requestAnimationFrame(loop);
     }
     function wake() { if (!still && seen && !raf) raf = requestAnimationFrame(loop); }
-    cv.addEventListener('pointermove', function (e) {
+    var area = cv.closest('.screen') || cv;
+    area.addEventListener('pointermove', function (e) {
       var r = cv.getBoundingClientRect(); aim = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
       if (still) { f = aim; draw(0); }
     });
     ['pointerleave', 'pointercancel', 'pointerup'].forEach(function (n) {
-      cv.addEventListener(n, function (e) { if (n !== 'pointerup' || e.pointerType !== 'mouse') aim = null; });
+      area.addEventListener(n, function (e) { if (n !== 'pointerup' || e.pointerType !== 'mouse') aim = null; });
     });
     new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; wake(); }).observe(cv);
     document.addEventListener('visibilitychange', wake);

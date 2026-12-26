@@ -1,15 +1,11 @@
-  <section class="band band--dark" id="contact" aria-labelledby="contact-title">
-    <div class="wrap grid12">
-      <div class="contact__head prose">
-        <h1 class="display display--l" id="contact-title">Begin a project</h1>
-        <p class="lead contact__lead">Tell us about the space and what you want it to do. We read every enquiry and reply from design@rhointerior.com.</p>
-        <dl class="details">
-          <div><dt>Email</dt><dd><a href="mailto:design@rhointerior.com">design@rhointerior.com</a></dd></div>
-          <div><dt>Based in</dt><dd>Lagos, Nigeria</dd></div>
-          <div><dt>Registered as</dt><dd>rhö interior, RC 9578123</dd></div>
-        </dl>
+  <section class="screen " aria-labelledby="t">
+    <div class="wrap screen__in split split--form">
+      <div>
+        <h1 class="display display--l" id="t">Begin a project</h1>
+        <p class="contact__lead">Tell us about the space and what you want it to do.</p>
+        <p class="contact__mail"><a href="mailto:design@rhointerior.com">design@rhointerior.com</a></p>
+        <p class="contact__small">Lagos, Nigeria<br>&copy; 2026 rhö interior. RC 9578123</p>
       </div>
-      <div class="contact__form">
         <form class="form panel" id="enquiry-form" action="/.netlify/functions/enquiry" method="post" data-endpoint="/.netlify/functions/enquiry" data-ok="Enquiry sent. We'll reply to {email} from design@rhointerior.com.">
           <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
           <input type="hidden" name="t" value="">
@@ -53,6 +49,6 @@
           </div>
           <p class="form__status" role="status" aria-live="polite"></p>
         </form>
-      </div>
     </div>
+{{BAR}}
   </section>

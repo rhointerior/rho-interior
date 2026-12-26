@@ -67,4 +67,29 @@
     });
     set(range.value);
   });
+
+  /* ── moving on: scroll past the end of a page, or use the arrow keys ── */
+  var bar = document.querySelector('.bar');
+  if (bar) {
+    var next = bar.querySelector('[rel=next]'), prev = bar.dataset.prev;
+    var gone = false, armed = false, sum = 0, lastWheel = performance.now(), born = lastWheel;
+    var travel = function (href) { if (href && !gone) { gone = true; location.href = href; } };
+    window.addEventListener('pageshow', function () { gone = false; armed = false; sum = 0; born = lastWheel = performance.now(); });
+    window.addEventListener('wheel', function (e) {
+      var now = performance.now(), quiet = now - lastWheel; lastWheel = now;
+      if (e.ctrlKey || document.querySelector('dialog[open]')) return;
+      // wait for a pause first, so one long flick never skips a page
+      if (!armed) { if (now - born > 700 && quiet > 180) armed = true; else return; }
+      if (quiet > 260 || sum * e.deltaY < 0) sum = 0;
+      var end = window.scrollY + window.innerHeight >= root.scrollHeight - 3, top = window.scrollY <= 2;
+      if (e.deltaY > 0 ? !end : !top) { sum = 0; return; }
+      sum += e.deltaMode ? e.deltaY * 30 : e.deltaY;
+      if (sum > 150) travel(next && next.href); else if (sum < -150) travel(prev && new URL(prev, location.href).href);
+    }, { passive: true });
+    document.addEventListener('keydown', function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, select, dialog')) return;
+      if (e.key === 'ArrowRight') travel(next && next.href);
+      if (e.key === 'ArrowLeft') travel(prev && new URL(prev, location.href).href);
+    });
+  }
 })();

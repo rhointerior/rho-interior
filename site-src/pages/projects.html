@@ -1,40 +1,10 @@
-  <section class="band band--dark" aria-labelledby="work-title">
-    <div class="wrap">
-      <h1 class="display display--xl" id="work-title">Projects</h1>
-      <a class="project" href="/projects/davonne/">
-        <span class="project__img"><img src="/projects/davonne-room.jpg" width="2400" height="1351" alt="The Davonne living room: a cream sectional facing a textured wall washed with warm light, with a floating walnut console, shelves and television."></span>
-        <span class="project__row">
-          <h2 class="project__title">Davonne</h2>
-          <span class="project__meta">Family living room</span>
-          <span class="project__meta">Lekki Phase 1, Lagos</span>
-        </span>
-      </a>
-    </div>
-  </section>
-
-  <section class="band band--raised band--slim" aria-labelledby="news-title">
-    <div class="wrap grid12">
-      <div class="news__head">
-        <h2 class="news__title" id="news-title">Join our mailing list</h2>
-        <p class="news__text">We'll email you when we finish a new project.</p>
+  <section class="screen " aria-labelledby="t">
+    <div class="wrap screen__in plist">
+      <div class="plist__side">
+        <h1 class="display display--xl" id="t">Projects</h1>
+        <p class="plist__item"><a class="plist__name" href="/projects/davonne/">Davonne</a><span>Family living room<br>Lekki Phase 1, Lagos</span></p>
       </div>
-      <div class="news__form">
-          <form class="form" id="notify-form" action="/.netlify/functions/subscribe" method="post" data-endpoint="/.netlify/functions/subscribe" data-ok="You're on the list. A confirmation is on its way to {email}.">
-            <div class="field">
-              <label for="n-name">Your name</label>
-              <input id="n-name" name="name" type="text" autocomplete="name" maxlength="120" required>
-            </div>
-            <div class="field">
-              <label for="n-email">Email</label>
-              <input id="n-email" name="email" type="email" autocomplete="email" maxlength="200" required>
-            </div>
-            <button class="btn" type="submit">Join</button>
-            <p class="form__status" role="status" aria-live="polite"></p>
-          </form>
-      </div>
+      <a class="plist__img" href="/projects/davonne/" aria-label="See Davonne"><img src="/projects/davonne-room.jpg" width="2400" height="1351" alt="The Davonne living room: a cream sectional facing a textured wall washed with warm light, with a floating walnut console, shelves and television."></a>
     </div>
+{{BAR}}
   </section>
-
-  <a class="next" href="/services/">
-    <span class="wrap next__in"><span class="next__label">Next</span><span class="next__title">Services</span></span>
-  </a>

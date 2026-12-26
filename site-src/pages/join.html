@@ -1,0 +1,21 @@
+  <section class="screen screen--raised" aria-labelledby="t">
+    <div class="wrap screen__in split split--form">
+      <div>
+        <h1 class="display display--l" id="t">Join our mailing list</h1>
+        <p class="contact__lead">We'll email you when we finish a new project.</p>
+      </div>
+          <form class="form" id="notify-form" action="/.netlify/functions/subscribe" method="post" data-endpoint="/.netlify/functions/subscribe" data-ok="You're on the list. A confirmation is on its way to {email}.">
+            <div class="field">
+              <label for="n-name">Your name</label>
+              <input id="n-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+            </div>
+            <div class="field">
+              <label for="n-email">Email</label>
+              <input id="n-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+            </div>
+            <button class="btn" type="submit">Join</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </form>
+    </div>
+{{BAR}}
+  </section>
