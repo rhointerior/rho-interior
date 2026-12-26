@@ -59,6 +59,14 @@
     if (e.pointerType !== 'mouse') return;
     level = Math.max(0, Math.min(1, e.clientY / window.innerHeight)); onScroll();
   }, { passive: true });
+  if (!reduceMotion) {
+    ['touchstart', 'touchmove'].forEach(function (n) {
+      document.addEventListener(n, function (e) {
+        level = Math.max(0, Math.min(1, e.touches[0].clientY / window.innerHeight)); tape.parentNode.classList.add('is-read'); onScroll();
+      }, { passive: true });
+    });
+    ['touchend', 'touchcancel'].forEach(function (n) { document.addEventListener(n, function () { tape.parentNode.classList.remove('is-read'); }); });
+  }
   window.addEventListener('resize', function () { buildTape(); onScroll(); });
   window.addEventListener('load', function () { buildTape(); frame(); });
   if ('ResizeObserver' in window) new ResizeObserver(function () { buildTape(); }).observe(document.body);
