@@ -23,7 +23,8 @@
     var A = h * 0.068, B = h * 0.022, k = 6.283 / L, cy = word ? word.y : fy, s = word ? word.hi * 2.2 : 1;
     g.lineWidth = 1.3;
     for (var y = -h * 0.12, n = 0; y < h * 1.12; y += gap, n++) {
-      var p = y / h * 9.8 + 2.5, q = y / h * 7 - 1, close = Math.max(0, 1 - Math.abs(y - cy) / (h * 0.3)), d = y - cy, up = d < 0;
+      var p = y / h * 4.4 + 4.6, q = y / h * 3.4 + 0.6,   // how fast the shape turns from line to line: more than this and they bunch up
+        close = Math.max(0, 1 - Math.abs(y - cy) / (h * 0.3)), d = y - cy, up = d < 0;
       g.beginPath();
       for (var x = -10; x <= w + 10; x += 4) {
         var wave = A * Math.sin(k * x - p - t * 0.00022) + B * Math.sin(1.9 * k * x + q - t * 0.00031), yy = y, calm = 0;
