@@ -16,47 +16,58 @@
   }
 
   /* long loose waves: the shape turns over from line to line, so one rises where a lower one dips.
-     The turn is slow enough that lines pinch and open but never cross. The pointer parts them. */
-  function flow(g, w, h, fx, fy, t, over) {
+     The word stands in the stream like a stone: every line keeps to its own side, runs along the top
+     or the foot of the letters, and closes again behind them. Lines pinch and open but never cross. */
+  function flow(g, w, h, fx, fy, t, word, pull) {
     var gap = Math.max(12, Math.min(22, h / 32)), R = Math.min(w, h) * 0.13, L = Math.min(w, h) * 1.15;
-    var A = h * 0.068, B = h * 0.022, k = 6.283 / L;
-    g.lineWidth = over ? 1.7 : 1.3;
+    var A = h * 0.068, B = h * 0.022, k = 6.283 / L, cy = word ? word.y : fy, s = word ? word.hi * 2.2 : 1;
+    g.lineWidth = 1.3;
     for (var y = -h * 0.12, n = 0; y < h * 1.12; y += gap, n++) {
-      var p = y / h * 9.8 + 2.5, q = y / h * 7 - 1, close = Math.max(0, 1 - Math.abs(y - fy) / (h * 0.3));
+      var p = y / h * 9.8 + 2.5, q = y / h * 7 - 1, close = Math.max(0, 1 - Math.abs(y - cy) / (h * 0.3)), d = y - cy, up = d < 0;
       g.beginPath();
-      for (var x = -10; x <= w + 10; x += 6) {
-        var d = y + A * Math.sin(k * x - p - t * 0.00022) + B * Math.sin(1.9 * k * x + q - t * 0.00031) - fy;
-        var u = (x - fx) / (R * 1.7), v = d / R, yy = fy + d + 1.7 * d * Math.exp(-u * u - v * v);
+      for (var x = -10; x <= w + 10; x += 4) {
+        var wave = A * Math.sin(k * x - p - t * 0.00022) + B * Math.sin(1.9 * k * x + q - t * 0.00031), yy = y, calm = 0;
+        if (word) {
+          var out = (x < word.x0 ? word.x0 - x : x > word.x1 ? x - word.x1 : 0) / word.f;
+          var clear = up ? word.low + (word.hi - word.low) / (1 + Math.exp((x - word.step) / word.ease)) : word.foot;
+          yy += (up ? -1 : 1) * clear * Math.exp(-out * out - Math.abs(d) / s);
+          calm = Math.exp(-out * out / 2.6 - d * d / (2.6 * s * s));
+        }
+        yy += wave * (1 - calm);
+        var u = (x - fx) / (R * 1.7), v = (yy - fy) / R;
+        yy += 1.7 * pull * (1 - calm) * (yy - fy) * Math.exp(-u * u - v * v);
         if (x < 0) g.moveTo(x, yy); else g.lineTo(x, yy);
       }
       g.setLineDash([210 + (n * 67) % 170, 14]);
       g.lineDashOffset = -(t * (0.035 + 0.04 * close) + n * 97);
-      g.strokeStyle = over || close > 0.4 ? '#C87848' : '#F0E0CC';
-      g.globalAlpha = over ? 1 : 0.32 + 0.6 * close; g.stroke();
+      g.strokeStyle = close > 0.4 ? '#C87848' : '#F0E0CC';
+      g.globalAlpha = 0.32 + 0.6 * close * (word && !up ? 0.6 : 1); g.stroke();
     }
     g.setLineDash([]); g.globalAlpha = 1;
+  }
+
+  /* where the letters are: tall as far as the l, lower over the o and w */
+  function letters(el, r) {
+    var n = el.firstChild, q = document.createRange(), m = document.createElement('span'), em = parseFloat(getComputedStyle(el).fontSize), pad = em * 0.13;
+    q.selectNodeContents(el); var a = q.getBoundingClientRect(); q.setStart(n, 2); q.setEnd(n, 3); var o = q.getBoundingClientRect();
+    m.style.cssText = 'display:inline-block;width:0;height:0'; el.appendChild(m); var base = m.getBoundingClientRect().bottom; m.remove();
+    return { x0: a.left - r.left, x1: a.right - r.left, y: base - r.top - em * 0.24, hi: em * 0.5 + pad, low: em * 0.18 + pad, foot: em * 0.25 + pad,
+      step: o.left - r.left + em * 0.22, ease: em * 0.1, f: a.width * 0.62 };
   }
 
   Array.prototype.slice.call(document.querySelectorAll('canvas[data-field]')).forEach(function (cv) {
     var g = cv.getContext('2d'); if (!g) return;
     var paint = cv.dataset.field === 'density' ? density : flow;
-    /* the same lines again, in front of the word only: the canvas blends as "darken", so they show on the pale letters and nowhere else */
-    var top = cv.closest('.screen') && cv.closest('.screen').querySelector('.flow-over'), word = top && document.getElementById('t'), o = top && top.getContext('2d'), box = null;
+    var word = paint === flow && document.querySelector('[data-stone]'), stone = null, pull = word ? 0 : 1;
     var w = 0, h = 0, f = { x: 0.62, y: 0.4 }, aim = null, raf = 0, seen = false, last = 0;
     function draw(t) {
-      g.clearRect(0, 0, w, h); paint(g, w, h, f.x * w, f.y * h, t);
-      if (!o || !box) return;
-      o.clearRect(0, 0, w, h); o.save(); o.beginPath(); o.rect(box.x, box.y, box.w, box.h); o.clip();
-      flow(o, w, h, f.x * w, f.y * h, t, true); o.restore();
+      g.clearRect(0, 0, w, h); paint(g, w, h, f.x * w, f.y * h, t, stone, pull);
     }
     function size() {
       var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = r.width; h = r.height; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (o) {
-        var b = word.getBoundingClientRect(); box = { x: b.left - r.left - 10, y: b.top - r.top - 24, w: b.width + 20, h: b.height + 24 };
-        top.width = cv.width; top.height = cv.height; o.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
+      if (word) stone = letters(word, r);
       draw(last);
     }
     function loop(t) {
@@ -65,6 +76,7 @@
       var to = aim || { x: 0.6 + 0.2 * Math.sin(t / 2600), y: 0.38 + 0.12 * Math.cos(t / 3400) };
       var e = 1 - Math.exp(-dt / (aim ? 160 : 700));
       f.x += (to.x - f.x) * e; f.y += (to.y - f.y) * e;
+      if (word) pull += ((aim ? 1 : 0) - pull) * e;
       draw(t);
       if (seen && !document.hidden) raf = requestAnimationFrame(loop);
     }
@@ -80,6 +92,6 @@
     new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; wake(); }).observe(cv);
     document.addEventListener('visibilitychange', wake);
     new ResizeObserver(size).observe(cv); size();
-    if (o && document.fonts) document.fonts.ready.then(size);
+    if (word && document.fonts) document.fonts.ready.then(size);
   });
 })();
