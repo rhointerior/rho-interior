@@ -2,7 +2,7 @@
    Move: the blade pays out behind the hook and winds back in.
    Hover a link, button or drawing: it is dimensioned.
    Press and drag on empty space: measure anything on the page.
-   Touch: the finger pulls the tape, and a swipe moves to the next or previous page.
+   Touch: the finger pulls the tape, a swipe scrolls from part to part, and past the end to the next page.
    Never when reduced motion is on. The logos are never measured. */
 (function () {
   'use strict';
@@ -10,35 +10,7 @@
   var mq = function (q) { return window.matchMedia(q).matches; };
   if (mq('(prefers-reduced-motion: reduce)')) return;
 
-  /* ── eased scrolling ── */
-  var lenis = null;
-  if (window.Lenis && mq('(hover: hover) and (pointer: fine)')) {
-    root.classList.add('eased');
-    lenis = new window.Lenis({ lerp: 0.11, wheelMultiplier: 1 });
-    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
-
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="#"]');
-      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      var id = a.getAttribute('href').slice(1);
-      var to = id && document.getElementById(id);
-      if (!to && id !== 'top') return;
-      e.preventDefault();
-      var nav = document.getElementById('nav');
-      var y = to ? Math.max(0, to.getBoundingClientRect().top + window.scrollY - nav.offsetHeight + 1) : 0;
-      if (id === 'top') y = 0;
-      var far = Math.abs(y - window.scrollY);
-      lenis.scrollTo(y, {
-        duration: Math.min(1.9, 0.8 + far / 5000),
-        easing: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-      });
-      try { if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); } catch (err) { /* framed page */ }
-      if (to) {
-        if (!to.hasAttribute('tabindex')) to.setAttribute('tabindex', '-1');
-        to.focus({ preventScroll: true });
-      }
-    });
-  }
+  var page = window.rhoPage, SY = page.y;
 
   if (mq('(forced-colors: active)')) return;
 
@@ -88,7 +60,7 @@
     p.x = e.clientX; p.y = e.clientY;
     if (!seen) { seen = true; tail.x = p.x + REST * 0.7; tail.y = p.y + REST * 0.7; root.classList.add('has-tape'); }
     inside = true;
-    if (pull && down) pullEnd = { x: p.x + window.scrollX, y: p.y + window.scrollY };
+    if (pull && down) pullEnd = { x: p.x + 0, y: p.y + SY() };
     else look(e.target);
     wake();
   }, { passive: true });
@@ -116,11 +88,11 @@
     e.preventDefault();                          // empty space only, so text still selects
     if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
     down = true;
-    pull = { x: e.clientX + window.scrollX, y: e.clientY + window.scrollY };
+    pull = { x: e.clientX + 0, y: e.clientY + SY() };
     pullEnd = { x: pull.x, y: pull.y };
     wake();
   });
-  function release() { if (down) { down = false; tail.x = pull.x - window.scrollX; tail.y = pull.y - window.scrollY; pull = null; wake(); } }
+  function release() { if (down) { down = false; tail.x = pull.x - 0; tail.y = pull.y - (finger ? 0 : SY()); pull = null; wake(); } }
   window.addEventListener('mouseup', release);
   window.addEventListener('blur', release);
 
@@ -128,9 +100,9 @@
   (function () {
     var go = window.rhoTravel, nav = document.getElementById('nav');
     if (!go) return;                              // the welcome screen has its own edge to pull
-    var drawing = document.querySelector('canvas[data-field]');
+    var drawing = function () { return page.screens[page.at()].querySelector('canvas[data-field]'); };
     var s = null, rest = 0;
-    var fits = function () { return root.scrollHeight <= window.innerHeight + 3; };
+    var fits = function () { return page.full() <= page.h() + 3; };
     var quit = function () { s = null; sign = ''; hot = null; if (down) release(); clearTimeout(rest); rest = setTimeout(function () { if (finger) { inside = false; wake(); } }, 420); };
 
     document.addEventListener('touchstart', function (e) {
@@ -141,7 +113,7 @@
       if (el.closest && el.closest('input:not([type=range]), textarea, select')) return;
       clearTimeout(rest); finger = true; seen = true;
       s = { x: t.clientX, y: t.clientY, t: performance.now(), slide: !!(el.closest && el.closest('.compare, .job__stage')), axis: '',
-            top: window.scrollY <= 2, end: window.scrollY + window.innerHeight >= root.scrollHeight - 3 };
+            top: SY() <= 2, end: SY() + page.h() >= page.full() - 3 };
       if (!s.slide) { look(el); wake(); }
     }, { passive: true });
 
@@ -150,15 +122,16 @@
       if (e.touches.length > 1) { quit(); return; }
       var t = e.touches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
       if (!s.axis) {
+        if (e.cancelable && !s.slide && (Math.abs(dx) > Math.abs(dy) || (dy < 0 ? s.end : s.top))) e.preventDefault();
         if (Math.hypot(dx, dy) < 9) return;
         s.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
         if (s.slide && s.axis === 'x') { s = null; return; }  // sliding the drawing into the room
         hot = null; hotK = 0; field = false; inside = true; down = true;
-        pull = { x: s.x + window.scrollX, y: s.y + window.scrollY };
+        pull = { x: s.x, y: s.y };       // held on the glass, while the page moves under it
       }
-      if (fits() && e.cancelable) e.preventDefault();
-      p.x = t.clientX; p.y = t.clientY; pullEnd = { x: p.x + window.scrollX, y: p.y + window.scrollY };
-      var way = heading(dx, dy, false); sign = way ? (way === go.next ? 'Next: ' : 'Back: ') + way.label : '';
+      if (e.cancelable && (fits() || s.axis === 'x' || (dy < 0 ? s.end : s.top))) e.preventDefault();
+      p.x = t.clientX; p.y = t.clientY; pullEnd = { x: p.x + 0, y: p.y + SY() };
+      var way = heading(dx, dy, false); sign = way ? (way.on ? 'Next: ' : 'Back: ') + way.label : '';
       wake();
     }, { passive: false });
 
@@ -166,23 +139,23 @@
     function heading(dx, dy, flick) {
       var d = s.axis === 'x' ? dx : dy, on = d < 0;
       if (s.axis === 'y' && !(on ? s.end : s.top)) return null;
-      if (!flick && drawing) return null;                    // room to play with density and flow
+      if (!flick && drawing()) return null;                    // room to play with density and flow
       var far = flick ? 48 : Math.min(150, (s.axis === 'x' ? W : H) * 0.24);
-      return Math.abs(d) > far ? (on ? go.next : go.prev) : null;
+      return Math.abs(d) > far ? go.way(on ? 1 : -1) : null;
     }
     document.addEventListener('touchend', function (e) {
       if (!s) return;
       var t = e.changedTouches[0], way = s.axis ? heading(t.clientX - s.x, t.clientY - s.y, performance.now() - s.t < 420) : null;
-      quit(); if (way) go.to(way.href);
+      quit(); if (way) way.go();
     });
     document.addEventListener('touchcancel', quit);
   })();
 
   window.addEventListener('scroll', function () {
-    if (pull && down) pullEnd = { x: p.x + window.scrollX, y: p.y + window.scrollY };
+    if (pull && down) pullEnd = { x: p.x + 0, y: p.y + SY() };
     else if (inside && seen) look(document.elementFromPoint(p.x, p.y));
     wake();
-  }, { passive: true });
+  }, { passive: true, capture: true });
   window.addEventListener('resize', size);
 
   /* an open drawing sits above the page, so the tape moves in with it */
@@ -191,7 +164,6 @@
     var open = box.hasAttribute('open');
     (open ? box : document.body).appendChild(cv);
     hot = null;
-    if (lenis) { if (open) lenis.stop(); else lenis.start(); }
     wake();
   }).observe(box, { attributes: true, attributeFilter: ['open'] });
 
@@ -281,7 +253,7 @@
 
     if (seen && inside && !field) {
       if (down && pull) {
-        var sx = pull.x - window.scrollX, sy = pull.y - window.scrollY;
+        var sx = pull.x - 0, sy = pull.y - (finger ? 0 : SY());
         var L = Math.hypot(p.x - sx, p.y - sy);
         blade(sx, sy, p.x, p.y);
         body(p.x, p.y, Math.atan2(p.y - sy, p.x - sx));

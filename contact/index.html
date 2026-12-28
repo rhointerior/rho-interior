@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Begin a project | rhö interior</title>
+<title>Contact | rhö interior</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Begin a project with rhö interior.">
+<meta name="description" content="Begin a project with rhö interior, or join the mailing list.">
 <meta name="theme-color" content="#1A0E08">
 <link rel="icon" href="/rho-interior/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/rho-interior/favicon.ico" sizes="48x48">
@@ -14,10 +14,10 @@
 <link rel="preload" href="/rho-interior/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/rho-interior/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/rho-interior/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/rho-interior/css/site.css?v=9aa9e595">
+<link rel="stylesheet" href="/rho-interior/css/site.css?v=06fcc8cc">
 <script src="/rho-interior/js/boot.js?v=1c19b54a"></script>
 </head>
-<body id="top" class="inner" data-from="13">
+<body id="top" class="stacked" data-prev="/rho-interior/projects/#jones" data-prev-name="Project Jones" data-from="11">
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="tape" aria-hidden="true">
@@ -25,7 +25,7 @@
   <div class="tape__marker"><span class="tape__reading" id="tape-reading">0.50 m</span></div>
 </div>
 
-<header class="nav" id="nav">
+<header class="nav is-solid" id="nav">
   <a class="nav__brand" href="/rho-interior/home/" aria-label="rhö interior, home">
     <img src="/rho-interior/rho-logo-name.svg" width="92" height="58" alt="">
     <span class="nav__descriptor" aria-hidden="true">interior</span>
@@ -43,14 +43,14 @@
     <div class="nav__group">
     <a href="/rho-interior/about/">About us</a>
     <div class="nav__drop">
-      <a class="nav__sub" href="/rho-interior/about/who-we-are/">Who we are</a>
+      <a class="nav__sub" href="/rho-interior/about/#who-we-are">Who we are</a>
     </div>
     </div>
     <div class="nav__group">
     <a href="/rho-interior/projects/">Projects</a>
     <div class="nav__drop">
-      <a class="nav__sub" href="/rho-interior/projects/davonne/">Project Davonne</a>
-      <a class="nav__sub" href="/rho-interior/projects/jones/">Project Jones</a>
+      <a class="nav__sub" href="/rho-interior/projects/#davonne">Project Davonne</a>
+      <a class="nav__sub" href="/rho-interior/projects/#jones">Project Jones</a>
     </div>
     </div>
     <a href="/rho-interior/contact/" aria-current="page">Contact</a>
@@ -58,12 +58,12 @@
   <button class="nav__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
-<main id="main">
+<main id="main" class="stack" tabindex="-1">
 
-  <section class="screen " aria-labelledby="t">
+  <section id="begin" data-name="Begin a project" class="screen " aria-labelledby="t-begin">
     <div class="wrap screen__in split split--form">
       <div>
-        <h1 class="display display--l" id="t">Begin a project</h1>
+        <h1 class="display display--l" id="t-begin">Begin a project</h1>
         <p class="contact__lead">Tell us about the space and what you want it to do.</p>
         <p class="contact__mail"><a href="mailto:design@rhointerior.com">design@rhointerior.com</a></p>
         <p class="contact__small">Lagos, Nigeria<br>&copy; 2026 rhö interior. RC 9578123</p>
@@ -112,14 +112,36 @@
           <p class="form__status" role="status" aria-live="polite"></p>
         </form>
     </div>
-    <nav class="bar" aria-label="Pages" data-prev="/rho-interior/projects/jones/" data-prev-name="Project Jones"><div class="wrap bar__in"><div class="bar__list"><a href="/rho-interior/contact/" aria-current=page>Begin a project</a><a href="/rho-interior/contact/mailing-list/">Mailing list</a></div><span class="bar__count">1 of 2</span><a class="bar__next" rel="next" href="/rho-interior/contact/mailing-list/"><span>Next</span>Mailing list</a></div></nav>
+    <nav class="bar" aria-label="On this page"><div class="wrap bar__in"><div class="bar__list"><a href="#begin" aria-current=true>Begin a project</a><a href="#mailing-list">Mailing list</a></div><span class="bar__count">1 of 2</span><a class="bar__down" href="#mailing-list">Scroll</a></div></nav>
   </section>
+
+  <section id="mailing-list" data-name="Mailing list" class="screen screen--raised" aria-labelledby="t-mailing-list">
+    <div class="wrap screen__in split split--form">
+      <div>
+        <h2 class="display display--l" id="t-mailing-list">Join our mailing list</h2>
+        <p class="contact__lead">We'll email you when we finish a new project.</p>
+      </div>
+          <form class="form" id="notify-form" method="post" data-endpoint="preview:subscribe" data-ok="You're on the list. A confirmation is on its way to {email}.">
+            <div class="field">
+              <label for="n-name">Your name</label>
+              <input id="n-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+            </div>
+            <div class="field">
+              <label for="n-email">Email</label>
+              <input id="n-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+            </div>
+            <button class="btn" type="submit">Join</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </form>
+    </div>
+    <nav class="bar" aria-label="On this page"><div class="wrap bar__in"><div class="bar__list"><a href="#begin">Begin a project</a><a href="#mailing-list" aria-current=true>Mailing list</a></div><span class="bar__count">2 of 2</span><a class="bar__next" href="/rho-interior/home/"><span>Back to</span>Home</a></div></nav>
+  </section>
+
 
 </main>
 
-<script src="/rho-interior/js/site.js?v=1cadb703"></script>
-<script src="/rho-interior/js/lenis.min.js?v=6d3bde81"></script>
-<script src="/rho-interior/js/room.js?v=146911e2"></script>
-<script src="/rho-interior/js/tape.js?v=33439dd9"></script>
+<script src="/rho-interior/js/site.js?v=92390b8b"></script>
+<script src="/rho-interior/js/room.js?v=9fa55ef8"></script>
+<script src="/rho-interior/js/tape.js?v=35d43c19"></script>
 </body>
 </html>

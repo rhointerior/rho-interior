@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Services | rhö interior</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Residential, hospitality and commercial interiors, furnishing, styling and consultation.">
+<meta name="description" content="Residential, hospitality and commercial interiors, furnishing, styling and consultation, and how a project runs.">
 <meta name="theme-color" content="#1A0E08">
 <link rel="icon" href="/rho-interior/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/rho-interior/favicon.ico" sizes="48x48">
@@ -14,10 +14,10 @@
 <link rel="preload" href="/rho-interior/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/rho-interior/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/rho-interior/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/rho-interior/css/site.css?v=9aa9e595">
+<link rel="stylesheet" href="/rho-interior/css/site.css?v=06fcc8cc">
 <script src="/rho-interior/js/boot.js?v=1c19b54a"></script>
 </head>
-<body id="top" class="inner" data-from="1">
+<body id="top" class="stacked" data-prev="/rho-interior/home/#home" data-prev-name="Home" data-next="/rho-interior/about/" data-next-name="About us" data-from="1">
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="tape" aria-hidden="true">
@@ -25,7 +25,7 @@
   <div class="tape__marker"><span class="tape__reading" id="tape-reading">0.50 m</span></div>
 </div>
 
-<header class="nav" id="nav">
+<header class="nav is-solid" id="nav">
   <a class="nav__brand" href="/rho-interior/home/" aria-label="rhö interior, home">
     <img src="/rho-interior/rho-logo-name.svg" width="92" height="58" alt="">
     <span class="nav__descriptor" aria-hidden="true">interior</span>
@@ -43,14 +43,14 @@
     <div class="nav__group">
     <a href="/rho-interior/about/">About us</a>
     <div class="nav__drop">
-      <a class="nav__sub" href="/rho-interior/about/who-we-are/">Who we are</a>
+      <a class="nav__sub" href="/rho-interior/about/#who-we-are">Who we are</a>
     </div>
     </div>
     <div class="nav__group">
     <a href="/rho-interior/projects/">Projects</a>
     <div class="nav__drop">
-      <a class="nav__sub" href="/rho-interior/projects/davonne/">Project Davonne</a>
-      <a class="nav__sub" href="/rho-interior/projects/jones/">Project Jones</a>
+      <a class="nav__sub" href="/rho-interior/projects/#davonne">Project Davonne</a>
+      <a class="nav__sub" href="/rho-interior/projects/#jones">Project Jones</a>
     </div>
     </div>
     <a href="/rho-interior/contact/">Contact</a>
@@ -58,11 +58,11 @@
   <button class="nav__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
-<main id="main">
+<main id="main" class="stack" tabindex="-1">
 
-  <section class="screen screen--light" aria-labelledby="t">
+  <section id="what-we-do" data-name="Services" class="screen screen--light" aria-labelledby="t-what-we-do">
     <div class="wrap screen__in split">
-      <h1 class="display display--xl" id="t">Services</h1>
+      <h1 class="display display--xl" id="t-what-we-do">Services</h1>
       <ul class="services">
         <li class="services__item" id="residential">
           <h2 class="services__title">Residential interiors</h2>
@@ -86,14 +86,43 @@
         </li>
       </ul>
     </div>
-    <nav class="bar" aria-label="Pages" data-prev="/rho-interior/home/" data-prev-name="Home"><div class="wrap bar__in"><div class="bar__list"><a href="/rho-interior/services/" aria-current=page>Services</a><a href="/rho-interior/services/process/">Process</a></div><span class="bar__count">1 of 2</span><a class="bar__next" rel="next" href="/rho-interior/services/process/"><span>Next</span>Process</a></div></nav>
+    <nav class="bar" aria-label="On this page"><div class="wrap bar__in"><div class="bar__list"><a href="#what-we-do" aria-current=true>Services</a><a href="#process">Process</a></div><span class="bar__count">1 of 2</span><a class="bar__down" href="#process">Scroll</a></div></nav>
   </section>
+
+  <section id="process" data-name="Process" class="screen " aria-labelledby="t-process">
+    <div class="wrap screen__in">
+      <h2 class="display display--l" id="t-process">How a project runs</h2>
+      <ol class="steps">
+        <li class="steps__item">
+          <span class="steps__n" aria-hidden="true">1</span>
+          <h2 class="steps__title">Brief</h2>
+          <p class="steps__text">We visit the space, listen, and agree what the room needs to do and how it should feel.</p>
+        </li>
+        <li class="steps__item">
+          <span class="steps__n" aria-hidden="true">2</span>
+          <h2 class="steps__title">Measure</h2>
+          <p class="steps__text">We survey every dimension and note the light, the levels and what the building already gives us.</p>
+        </li>
+        <li class="steps__item">
+          <span class="steps__n" aria-hidden="true">3</span>
+          <h2 class="steps__title">Compose</h2>
+          <p class="steps__text">Layouts, palettes and 3D visualisations let you walk through the design before anything is built.</p>
+        </li>
+        <li class="steps__item">
+          <span class="steps__n" aria-hidden="true">4</span>
+          <h2 class="steps__title">Deliver</h2>
+          <p class="steps__text">We source, order and oversee installation, then style the finished room for handover.</p>
+        </li>
+      </ol>
+    </div>
+    <nav class="bar" aria-label="On this page"><div class="wrap bar__in"><div class="bar__list"><a href="#what-we-do">Services</a><a href="#process" aria-current=true>Process</a></div><span class="bar__count">2 of 2</span><a class="bar__next" rel="next" href="/rho-interior/about/"><span>Next</span>About us</a></div></nav>
+  </section>
+
 
 </main>
 
-<script src="/rho-interior/js/site.js?v=1cadb703"></script>
-<script src="/rho-interior/js/lenis.min.js?v=6d3bde81"></script>
-<script src="/rho-interior/js/room.js?v=146911e2"></script>
-<script src="/rho-interior/js/tape.js?v=33439dd9"></script>
+<script src="/rho-interior/js/site.js?v=92390b8b"></script>
+<script src="/rho-interior/js/room.js?v=9fa55ef8"></script>
+<script src="/rho-interior/js/tape.js?v=35d43c19"></script>
 </body>
 </html>

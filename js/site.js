@@ -2,7 +2,15 @@
   'use strict';
 
   var root = document.documentElement;
-  var bleed = document.body.classList.contains('bleed');
+  /* every page but the welcome is a stack of full screens that scrolls inside <main> */
+  var stack = document.querySelector('.stack'), screens = stack ? Array.prototype.slice.call(stack.children) : [];
+  var page = window.rhoPage = {
+    stack: stack, screens: screens,
+    y: function () { return stack ? stack.scrollTop : window.scrollY || 0; },
+    h: function () { return stack ? stack.clientHeight : window.innerHeight; },
+    full: function () { return stack ? stack.scrollHeight : root.scrollHeight; },
+    at: function () { var mid = page.y() + page.h() / 2, n = 0; screens.forEach(function (s, k) { if (s.offsetTop <= mid) n = k; }); return n; }
+  };
   var from = Number(document.body.dataset.from || 0); // the ruler runs on: each page starts a metre further along
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -46,7 +54,7 @@
   var ticking = false;
 
   function buildTape() {
-    var h = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+    var h = Math.max(page.full(), window.innerHeight);
     tape.style.height = h + 'px';
     Array.prototype.slice.call(tape.querySelectorAll('.tape__n')).forEach(function (n) { n.remove(); });
     for (var m = from ? 0 : 1; m * 1000 < h; m++) {
@@ -59,15 +67,17 @@
   }
   function frame() {
     ticking = false;
-    var y = window.scrollY || window.pageYOffset;
+    var y = page.y();
     tape.style.transform = 'translate3d(0,' + (-y) + 'px,0)';
     marker.style.top = (level * 100) + '%';
     reading.classList.toggle('is-above', level > 0.95);
     reading.textContent = (from + (y + window.innerHeight * level) / 1000).toFixed(2) + ' m';
-    nav.classList.toggle('is-solid', !bleed || y > window.innerHeight * 0.55);
+    if (stack) {   // clear over a full picture or drawing at rest, solid while anything passes under it
+      var s = screens[page.at()]; nav.classList.toggle('is-solid', !s.classList.contains('screen--bleed') || Math.abs(y - s.offsetTop) > 14);
+    }
   }
   function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(frame); } }
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true, capture: true });
   if (!reduceMotion) window.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse') return;
     level = Math.max(0, Math.min(1, e.clientY / window.innerHeight)); onScroll();
@@ -82,7 +92,7 @@
   }
   window.addEventListener('resize', function () { buildTape(); onScroll(); });
   window.addEventListener('load', function () { buildTape(); frame(); });
-  if ('ResizeObserver' in window) new ResizeObserver(function () { buildTape(); }).observe(document.body);
+  if ('ResizeObserver' in window) new ResizeObserver(function () { buildTape(); }).observe(screens[0] || document.body);
   buildTape(); frame();
 
   /* ── arrival: a point of light opens into the ρ, then the room is measured ── */

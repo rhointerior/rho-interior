@@ -119,7 +119,7 @@
       var id = btns[n].dataset.show;
       btns.forEach(function (b, k) { if (k === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
       views.forEach(function (v) { v.classList.toggle('is-on', v.dataset.view === id); });
-      if (!keep) try { history.replaceState(null, '', n ? '#' + id : location.pathname); } catch (e) {}
+      if (!keep) try { history.replaceState(null, '', '#' + (n ? id : job.closest('.screen').id)); } catch (e) {}
     }
     function fromHash() { btns.forEach(function (b, k) { if ('#' + b.dataset.show === location.hash) show(k, true); }); }
     btns.forEach(function (b, k) { b.addEventListener('click', function () { show(k); }); });
@@ -135,30 +135,149 @@
     window.addEventListener('hashchange', fromHash); fromHash();
   });
 
-  /* ── moving on: scroll past the end of a page, or use the arrow keys ── */
-  var bar = document.querySelector('.bar');
-  if (bar) {
-    var next = bar.querySelector('[rel=next]'), prev = bar.dataset.prev;
-    var named = function (href, label) { return href ? { href: new URL(href, location.href).href, label: label } : null; };
-    window.rhoTravel = { next: next && named(next.href, next.lastChild.textContent), prev: named(prev, bar.dataset.prevName), to: function (h) { travel(h); } };
-    var gone = false, armed = false, sum = 0, lastWheel = performance.now(), born = lastWheel;
+  /* ── one page, full screens: scrolling glides from part to part, and past the end to the next menu line ── */
+  var page = window.rhoPage, stack = page && page.stack;
+  if (stack) {
+    var screens = page.screens, body = document.body.dataset, nav = document.getElementById('nav');
+    var steps = window.matchMedia('(hover: hover) and (pointer: fine)').matches;   // the wheel moves by whole screens; a finger drags the page and lets it settle
+    var here = 0, glideRaf = 0, gliding = false, gone = false;
+    var touching = false;
+    var typing = function () { var a = document.activeElement; return !!(a && a.closest && a.closest('input, textarea, select')); };
+
+    var glide = function (y, done, quick) {
+      cancelAnimationFrame(glideRaf);
+      var a = stack.scrollTop, t0 = 0, time = quick ? 560 : Math.min(1500, 820 + Math.abs(y - a) / page.h() * 110);
+      var end = function () { gliding = false; calm = performance.now(); if (done) done(); };
+      gliding = true;
+      if (reduce || Math.abs(y - a) < 2) { stack.scrollTop = y; end(); return; }
+      glideRaf = requestAnimationFrame(function step(t) {
+        t0 = t0 || t; var k = Math.min(1, (t - t0) / time), e = quick ? 1 - Math.pow(1 - k, 3.4) : k < .5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2;
+        stack.scrollTop = a + (y - a) * e;
+        if (k < 1) glideRaf = requestAnimationFrame(step); else end();
+      });
+    };
     var travel = function (href) { if (href && !gone) { gone = true; location.href = href; } };
-    window.addEventListener('pageshow', function () { gone = false; armed = false; sum = 0; born = lastWheel = performance.now(); });
-    window.addEventListener('wheel', function (e) {
-      var now = performance.now(), quiet = now - lastWheel; lastWheel = now;
-      if (e.ctrlKey || document.querySelector('dialog[open]')) return;
-      // wait for a pause first, so one long flick never skips a page
-      if (!armed) { if (now - born > 700 && quiet > 180) armed = true; else return; }
-      if (quiet > 260 || sum * e.deltaY < 0) sum = 0;
-      var end = window.scrollY + window.innerHeight >= root.scrollHeight - 3, top = window.scrollY <= 2;
-      if (e.deltaY > 0 ? !end : !top) { sum = 0; return; }
-      sum += e.deltaMode ? e.deltaY * 30 : e.deltaY;
-      if (sum > 150) travel(next && next.href); else if (sum < -150) travel(prev && new URL(prev, location.href).href);
+    var way = function (d) {
+      var s = screens[page.at() + d];
+      if (s) return { label: s.dataset.name, on: d > 0, go: function () { here = screens.indexOf(s); glide(s.offsetTop); } };
+      var href = d > 0 ? body.next : body.prev;
+      return href ? { label: d > 0 ? body.nextName : body.prevName, on: d > 0, out: true, go: function () { travel(href); } } : null;
+    };
+    window.rhoTravel = { way: way };
+
+    /* go to a part by its name: a screen, a service, or one of the pictures inside a project */
+    var find = function (id) { return id && (document.getElementById(id) || document.querySelector('[data-show="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]')); };
+    var pick = function (el) {
+      Array.prototype.slice.call(document.querySelectorAll('.services__item')).forEach(function (x) { x.classList.toggle('is-picked', x === el); });
+    };
+    var goTo = function (id, smooth) {
+      var el = find(id), s = el && el.closest('.screen'); if (!s) return false;
+      here = screens.indexOf(s); pick(el);
+      if (smooth) glide(s.offsetTop, function () { s.tabIndex = -1; s.focus({ preventScroll: true }); }); else stack.scrollTop = s.offsetTop;
+      return true;
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.origin !== location.origin || a.pathname !== location.pathname) return;
+      var id = decodeURIComponent(a.hash.slice(1)) || screens[0].id;
+      if (goTo(id, true)) { e.preventDefault(); try { history.pushState(null, '', '#' + id); } catch (err) {} }
+    });
+    window.addEventListener('popstate', function () { goTo(decodeURIComponent(location.hash.slice(1)) || screens[0].id, true); });
+    var land = function () { if (location.hash) goTo(decodeURIComponent(location.hash.slice(1)), false); };
+    land(); window.addEventListener('load', land);
+
+    /* which part is on screen: the menu, the address and the ruler follow */
+    var subs = Array.prototype.slice.call(document.querySelectorAll('.nav__sub')), idle = 0, shown = -1;
+    var mark = function () {
+      var n = page.at(); if (n === shown) return; shown = n;
+      subs.forEach(function (a) { if (a.pathname === location.pathname && a.hash === '#' + screens[n].id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    var settle = function () {
+      if (gliding || touching || typing()) return;
+      here = page.at(); var s = screens[here], open = s.querySelector('.job__thumb[aria-current]');
+      var id = open && open.previousElementSibling ? open.dataset.show : s.id, now = location.hash.slice(1), kept = find(now);
+      if (!(kept && kept.closest('.screen') === s) && !(here === 0 && !now)) try { history.replaceState(null, '', '#' + id); } catch (e) {}
+      if (s.offsetHeight <= page.h() + 3 && Math.abs(s.offsetTop - stack.scrollTop) > 2) glide(s.offsetTop);
+    };
+    stack.addEventListener('scroll', function () { mark(); clearTimeout(idle); idle = setTimeout(settle, 160); }, { passive: true });
+    mark();
+    /* turning or unfolding the phone keeps you on the same part */
+    if ('ResizeObserver' in window) new ResizeObserver(function () { if (!gliding && !touching && !typing()) stack.scrollTop = screens[here].offsetTop; }).observe(stack);
+
+    /* a screen taller than the window scrolls to its own end first */
+    var room = function (d) {
+      var s = screens[page.at()], y = stack.scrollTop, r = d > 0 ? s.offsetTop + s.offsetHeight - y - page.h() : y - s.offsetTop;
+      return s.offsetHeight > page.h() + 3 && r > 3 ? r : 0;
+    };
+    var step = function (d) {
+      if (gliding || gone) return;
+      var r = room(d); if (r) { glide(stack.scrollTop + d * Math.min(r, page.h() * .8)); return; }
+      var w = way(d); if (w) w.go();
+    };
+
+    stack.addEventListener('focusout', function () { clearTimeout(idle); idle = setTimeout(settle, 260); });
+
+    /* finger: the page follows it, and a short flick or a sixth of the screen is enough to move on */
+    var f = null;
+    stack.addEventListener('touchstart', function (e) {
+      f = null; touching = false;
+      if (e.touches.length > 1 || gliding || (e.target.closest && e.target.closest('textarea:focus'))) return;
+      var q = e.touches[0]; f = { x: q.clientX, y: q.clientY, t: performance.now(), top: stack.scrollTop, k: page.at(), down: room(1), up: room(-1), on: false };
     }, { passive: true });
+    stack.addEventListener('touchmove', function (e) {
+      if (!f) return;
+      if (e.touches.length > 1) { f = null; touching = false; settle(); return; }
+      var q = e.touches[0], dx = q.clientX - f.x, dy = q.clientY - f.y;
+      if (!f.on) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+        if (Math.abs(dx) > Math.abs(dy)) { f = null; return; }
+        f.on = touching = true;
+      }
+      if (e.cancelable) e.preventDefault();
+      stack.scrollTop = f.top - Math.max(-page.h(), Math.min(page.h(), dy));
+    }, { passive: false });
+    var lift = function (e) {
+      if (!f || !f.on) { f = null; touching = false; return; }
+      var g = f, dy = e.type === 'touchend' ? e.changedTouches[0].clientY - g.y : 0, d = dy < 0 ? 1 : -1, far = Math.abs(dy), left = d > 0 ? g.down : g.up;
+      f = null; touching = false;
+      var quickly = performance.now() - g.t < 450, s = screens[g.k];
+      if (left && far < left + page.h() * .16) {                 // still reading a tall screen
+        glide(g.top + d * Math.min(left, far + (quickly ? page.h() * .3 : 0)), null, true); return;
+      }
+      if (screens[g.k + d] && far > (quickly ? 32 : page.h() * .16)) s = screens[g.k + d];
+      if (s !== screens[g.k] && typing()) document.activeElement.blur();
+      here = screens.indexOf(s);
+      glide(s === screens[g.k] ? Math.max(s.offsetTop, Math.min(g.top, s.offsetTop + s.offsetHeight - page.h())) : d < 0 ? s.offsetTop + s.offsetHeight - page.h() : s.offsetTop, null, true);
+    };
+    stack.addEventListener('touchend', lift); stack.addEventListener('touchcancel', lift);
+
+    /* wheel: one push, one screen. The tail of a trackpad flick never counts as a second push. */
+    var born = performance.now(), last = born, calm = 0, peak = 0, sum = 0, armed = false, tail = false;
+    window.addEventListener('pageshow', function () { gone = gliding = armed = false; sum = 0; born = last = performance.now(); });
+    window.addEventListener('wheel', function (e) {
+      if (!steps || e.ctrlKey || nav.classList.contains('is-open') || document.querySelector('dialog[open]')) return;
+      if (e.target.closest && e.target.closest('textarea:focus')) return;
+      e.preventDefault();
+      var now = performance.now(), quiet = now - last, d = e.deltaMode ? e.deltaY * 30 : e.deltaY, big = Math.abs(d); last = now;
+      if (!armed) { if (now - born > 600 && quiet > 160) armed = true; else return; }
+      if (gliding) { peak = big; tail = true; sum = 0; return; }
+      if (tail) {
+        if (quiet > 140 || (now - calm > 260 && big > 30 && big >= peak)) tail = false; else { peak = big; return; }
+      }
+      if (Math.abs(e.deltaX) > big) return;
+      if (quiet > 260 || sum * d < 0) sum = 0;
+      if (room(d > 0 ? 1 : -1)) { stack.scrollTop += d; return; }
+      sum += d;
+      var w = way(sum > 0 ? 1 : -1);
+      if (w && Math.abs(sum) > (w.out ? 150 : 24)) { sum = 0; w.go(); }
+    }, { passive: false });
+
     document.addEventListener('keydown', function (e) {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, select, dialog')) return;
-      if (e.key === 'ArrowRight') travel(next && next.href);
-      if (e.key === 'ArrowLeft') travel(prev && new URL(prev, location.href).href);
+      if (e.altKey || e.ctrlKey || e.metaKey || nav.classList.contains('is-open') || e.target.closest('input, textarea, select, dialog')) return;
+      var k = e.key, d = k === 'ArrowDown' || k === 'PageDown' || k === 'ArrowRight' ? 1 : k === 'ArrowUp' || k === 'PageUp' || k === 'ArrowLeft' ? -1 : 0;
+      if (k === ' ' && !e.target.closest('a, button, [role=button]')) d = e.shiftKey ? -1 : 1;
+      if (k === 'Home' || k === 'End') { e.preventDefault(); here = k === 'Home' ? 0 : screens.length - 1; glide(screens[here].offsetTop); }
+      if (d) { e.preventDefault(); if (!e.repeat) step(d); }
     });
   }
 })();

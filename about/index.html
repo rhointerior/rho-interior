@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About us | rhö interior</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="The idea behind rhö interior.">
+<meta name="description" content="The idea behind rhö interior, the people and how we work.">
 <meta name="theme-color" content="#1A0E08">
 <link rel="icon" href="/rho-interior/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/rho-interior/favicon.ico" sizes="48x48">
@@ -14,10 +14,10 @@
 <link rel="preload" href="/rho-interior/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/rho-interior/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/rho-interior/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/rho-interior/css/site.css?v=9aa9e595">
+<link rel="stylesheet" href="/rho-interior/css/site.css?v=06fcc8cc">
 <script src="/rho-interior/js/boot.js?v=1c19b54a"></script>
 </head>
-<body id="top" class="inner" data-from="3">
+<body id="top" class="stacked" data-prev="/rho-interior/services/#process" data-prev-name="Process" data-next="/rho-interior/projects/" data-next-name="Projects" data-from="3">
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="tape" aria-hidden="true">
@@ -25,7 +25,7 @@
   <div class="tape__marker"><span class="tape__reading" id="tape-reading">0.50 m</span></div>
 </div>
 
-<header class="nav" id="nav">
+<header class="nav is-solid" id="nav">
   <a class="nav__brand" href="/rho-interior/home/" aria-label="rhö interior, home">
     <img src="/rho-interior/rho-logo-name.svg" width="92" height="58" alt="">
     <span class="nav__descriptor" aria-hidden="true">interior</span>
@@ -43,14 +43,14 @@
     <div class="nav__group">
     <a href="/rho-interior/about/" aria-current="page">About us</a>
     <div class="nav__drop">
-      <a class="nav__sub" href="/rho-interior/about/who-we-are/">Who we are</a>
+      <a class="nav__sub" href="/rho-interior/about/#who-we-are">Who we are</a>
     </div>
     </div>
     <div class="nav__group">
     <a href="/rho-interior/projects/">Projects</a>
     <div class="nav__drop">
-      <a class="nav__sub" href="/rho-interior/projects/davonne/">Project Davonne</a>
-      <a class="nav__sub" href="/rho-interior/projects/jones/">Project Jones</a>
+      <a class="nav__sub" href="/rho-interior/projects/#davonne">Project Davonne</a>
+      <a class="nav__sub" href="/rho-interior/projects/#jones">Project Jones</a>
     </div>
     </div>
     <a href="/rho-interior/contact/">Contact</a>
@@ -58,24 +58,82 @@
   <button class="nav__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
-<main id="main">
+<main id="main" class="stack" tabindex="-1">
 
-  <section class="screen " aria-labelledby="t">
+  <section id="story" data-name="The story" class="screen " aria-labelledby="t-story">
     <div class="wrap screen__in story">
       <div>
-        <h1 class="display display--xl" id="t">rhö interior</h1>
+        <h1 class="display display--xl" id="t-story">rhö interior</h1>
         <p class="statement">rhö is ρ, a Greek symbol used in two distinct ways&nbsp;- density&nbsp;&amp;&nbsp;flow.</p>
       </div>
       <img class="story__glyph" src="/rho-interior/rho-logomark.svg" width="117" height="170" alt="">
     </div>
-    <nav class="bar" aria-label="Pages" data-prev="/rho-interior/services/process/" data-prev-name="Process"><div class="wrap bar__in"><div class="bar__list"><a href="/rho-interior/about/" aria-current=page>The story</a><a href="/rho-interior/about/density/">Density</a><a href="/rho-interior/about/flow/">Flow</a><a href="/rho-interior/about/both/">Both</a><a href="/rho-interior/about/measure/">The measure</a><a href="/rho-interior/about/who-we-are/">Who we are</a><a href="/rho-interior/about/how-we-work/">How we work</a></div><span class="bar__count">1 of 7</span><a class="bar__next" rel="next" href="/rho-interior/about/density/"><span>Next</span>Density</a></div></nav>
+    <nav class="bar" aria-label="On this page"><div class="wrap bar__in"><div class="bar__list"><a href="#story" aria-current=true>The story</a><a href="#density">Density</a><a href="#flow">Flow</a><a href="#both">Both</a><a href="#who-we-are">Who we are</a><a href="#how-we-work">How we work</a></div><span class="bar__count">1 of 6</span><a class="bar__down" href="#density">Scroll</a></div></nav>
   </section>
+
+  <section id="density" data-name="Density" class="screen screen--bleed" aria-labelledby="t-density">
+    <div class="screen__bg shade shade--soft"><canvas data-field="density" aria-hidden="true"></canvas></div>
+    <div class="wrap screen__in at-foot">
+      <h2 class="display display--xxl" id="t-density">Density</h2>
+      <div class="field__pair">
+        <p>In the study of matter, ρ measures density: how much substance occupies a space.</p>
+        <p>In a room, it is the weight of what you choose: the timber, the stone, the sofa that anchors the floor. And knowing when to stop, before the room is full.</p>
+      </div>
+    </div>
+    <nav class="bar" aria-label="On this page"><div class="wrap bar__in"><div class="bar__list"><a href="#story">The story</a><a href="#density" aria-current=true>Density</a><a href="#flow">Flow</a><a href="#both">Both</a><a href="#who-we-are">Who we are</a><a href="#how-we-work">How we work</a></div><span class="bar__count">2 of 6</span><a class="bar__down" href="#flow">Scroll</a></div></nav>
+  </section>
+
+  <section id="flow" data-name="Flow" class="screen screen--bleed" aria-labelledby="t-flow">
+    <div class="screen__bg shade shade--soft"><canvas data-field="flow" aria-hidden="true"></canvas></div>
+    <div class="wrap screen__in at-foot">
+      <h2 class="display display--xxl" id="t-flow" data-stone>Flow</h2>
+      <div class="field__pair">
+        <p>In fluid dynamics, ρ governs flow: how air, light, and energy move through an environment.</p>
+        <p>In a room, it is the path from the door to your chair, the daylight that reaches the far wall, and the space left clear so people move without thinking about it.</p>
+      </div>
+    </div>
+    <nav class="bar" aria-label="On this page"><div class="wrap bar__in"><div class="bar__list"><a href="#story">The story</a><a href="#density">Density</a><a href="#flow" aria-current=true>Flow</a><a href="#both">Both</a><a href="#who-we-are">Who we are</a><a href="#how-we-work">How we work</a></div><span class="bar__count">3 of 6</span><a class="bar__down" href="#both">Scroll</a></div></nav>
+  </section>
+
+  <section id="both" data-name="Both" class="screen screen--bleed" aria-labelledby="t-both">
+    <div class="screen__bg shade shade--deep"><picture><source media="(max-width: 700px)" srcset="/rho-interior/projects/davonne-room-m.jpg"><img src="/rho-interior/projects/davonne-room.jpg" width="2400" height="1351" alt=""></picture></div>
+    <div class="wrap screen__in whole">
+      <h2 class="display display--l" id="t-both">Great interior design is both things at once.</h2>
+      <div class="whole__text">
+        <p>A room needs substance. Materials with history. Proportions that hold. Decisions made with enough intention that the space carries weight even when it's empty.</p>
+        <p>But a room also needs to breathe: to guide how you move through it, where light lands in the morning, how a conversation opens up or quiets down depending on where you're sitting.</p>
+      </div>
+      <p class="whole__close">The density that gives a space meaning. The flow that makes it feel alive. <em>This is what we call the measure of a room.</em></p>
+    </div>
+    <nav class="bar" aria-label="On this page"><div class="wrap bar__in"><div class="bar__list"><a href="#story">The story</a><a href="#density">Density</a><a href="#flow">Flow</a><a href="#both" aria-current=true>Both</a><a href="#who-we-are">Who we are</a><a href="#how-we-work">How we work</a></div><span class="bar__count">4 of 6</span><a class="bar__down" href="#who-we-are">Scroll</a></div></nav>
+  </section>
+
+  <section id="who-we-are" data-name="Who we are" class="screen screen--raised" aria-labelledby="t-who-we-are">
+    <div class="wrap screen__in founder">
+      <img class="founder__photo" src="/rho-interior/about/rho-creative-director.jpg" width="1199" height="1312" alt="Deborah Ahmed, Creative Director of rhö interior.">
+      <div>
+        <h2 class="display display--l founder__title" id="t-who-we-are">Who we are</h2>
+        <p class="founder__who">Deborah Ahmed <span>Creative Director</span></p>
+        <p class="founder__bio">Deborah has always been drawn to spaces and the way they shape how people live and work. That interest became a career through operations at one of Lagos's leading construction and development firms, where she handled projects across Victoria Island, Lekki and the neighbourhoods around them. Watching a room come together on site, from the first drawing to the last finish, settled it.</p>
+      </div>
+    </div>
+    <nav class="bar" aria-label="On this page"><div class="wrap bar__in"><div class="bar__list"><a href="#story">The story</a><a href="#density">Density</a><a href="#flow">Flow</a><a href="#both">Both</a><a href="#who-we-are" aria-current=true>Who we are</a><a href="#how-we-work">How we work</a></div><span class="bar__count">5 of 6</span><a class="bar__down" href="#how-we-work">Scroll</a></div></nav>
+  </section>
+
+  <section id="how-we-work" data-name="How we work" class="screen screen--light" aria-labelledby="t-how-we-work">
+    <div class="wrap screen__in how">
+      <h2 class="display display--l" id="t-how-we-work">A clear brief, a firm plan and a handover on&nbsp;time.</h2>
+      <p>Deborah's project management background sets how rhö interior works. Homes, offices, restaurants and lounges get the same standard. A space should work as well as it looks.</p>
+    </div>
+    <nav class="bar" aria-label="On this page"><div class="wrap bar__in"><div class="bar__list"><a href="#story">The story</a><a href="#density">Density</a><a href="#flow">Flow</a><a href="#both">Both</a><a href="#who-we-are">Who we are</a><a href="#how-we-work" aria-current=true>How we work</a></div><span class="bar__count">6 of 6</span><a class="bar__next" rel="next" href="/rho-interior/projects/"><span>Next</span>Projects</a></div></nav>
+  </section>
+
 
 </main>
 
-<script src="/rho-interior/js/site.js?v=1cadb703"></script>
-<script src="/rho-interior/js/lenis.min.js?v=6d3bde81"></script>
-<script src="/rho-interior/js/room.js?v=146911e2"></script>
-<script src="/rho-interior/js/tape.js?v=33439dd9"></script>
+<script src="/rho-interior/js/site.js?v=92390b8b"></script>
+<script src="/rho-interior/js/room.js?v=9fa55ef8"></script>
+<script src="/rho-interior/js/tape.js?v=35d43c19"></script>
+<script src="/rho-interior/js/story.js?v=b6472fd1"></script>
 </body>
 </html>
