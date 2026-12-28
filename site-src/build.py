@@ -4,37 +4,45 @@ python3 site-src/build.py --demo OUT --base /x/    writes a noindex copy, forms 
 import hashlib, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.join(HERE, '..', 'rho-github')
 D = 'Interior design for homes, offices, restaurants and lounges in Lagos, Nigeria.'
-# file, address, name on the page bar, section, search description, look (bleed = image or drawing behind the menu)
+# One page per menu line. Each page is a stack of full screens, and scrolling glides from one to the next.
+# file, address, name, section, search description, screens: (file, anchor, name)
 R = [
-    ('welcome', '/', '', '', 'The measure of a room. ' + D, 'welcome'),
-    ('home', '/home/', 'Home', '', D, 'bleed'),
-    ('services', '/services/', 'Services', 'services', 'Residential, hospitality and commercial interiors, furnishing, styling and consultation.', ''),
-    ('process', '/services/process/', 'Process', 'services', 'How a project runs, from brief to handover.', ''),
-    ('about', '/about/', 'The story', 'about', 'The idea behind rhö interior.', ''),
-    ('density', '/about/density/', 'Density', 'about', 'How much substance occupies a space.', 'bleed'),
-    ('flow', '/about/flow/', 'Flow', 'about', 'How air, light and energy move through an environment.', 'bleed'),
-    ('both', '/about/both/', 'Both', 'about', 'Great interior design is both things at once.', ''),
-    ('measure', '/about/measure/', 'The measure', 'about', 'What we call the measure of a room.', 'bleed'),
-    ('who', '/about/who-we-are/', 'Who we are', 'about', 'The people behind rhö interior.', ''),
-    ('how', '/about/how-we-work/', 'How we work', 'about', 'A clear brief, a firm plan and a handover on time.', ''),
-    ('projects', '/projects/', 'Projects', 'projects', 'Interior design projects by rhö interior in Lagos.', ''),
-    ('davonne', '/projects/davonne/', 'Project Davonne', 'projects', 'A family living room in Lekki Phase 1, from measured drawing to finished room.', ''),
-    ('jones', '/projects/jones/', 'Project Jones', 'projects', 'A living and dining room: curved seating, dark timber and terracotta.', ''),
-    ('contact', '/contact/', 'Begin a project', 'contact', 'Begin a project with rhö interior.', ''),
-    ('join', '/contact/mailing-list/', 'Mailing list', 'contact', 'Hear about new projects by rhö interior.', ''),
+    ('welcome', '/', '', '', 'The measure of a room. ' + D, []),
+    ('home', '/home/', 'Home', '', D, [('home', 'home', 'Home')]),
+    ('services', '/services/', 'Services', 'services', 'Residential, hospitality and commercial interiors, furnishing, styling and consultation, and how a project runs.',
+        [('services', 'what-we-do', 'Services'), ('process', 'process', 'Process')]),
+    ('about', '/about/', 'About us', 'about', 'The idea behind rhö interior, the people and how we work.',
+        [('about', 'story', 'The story'), ('density', 'density', 'Density'), ('flow', 'flow', 'Flow'), ('both', 'both', 'Both'),
+         ('who', 'who-we-are', 'Who we are'), ('how', 'how-we-work', 'How we work')]),
+    ('projects', '/projects/', 'Projects', 'projects', 'Interior design projects by rhö interior: Project Davonne and Project Jones.',
+        [('davonne', 'davonne', 'Project Davonne'), ('jones', 'jones', 'Project Jones')]),
+    ('contact', '/contact/', 'Contact', 'contact', 'Begin a project with rhö interior, or join the mailing list.',
+        [('contact', 'begin', 'Begin a project'), ('join', 'mailing-list', 'Mailing list')]),
 ]
-PAGES = R
+# addresses the preview used before, and where each part lives now
+MOVED = {'services/process': 'services/#process', 'about/density': 'about/#density', 'about/flow': 'about/#flow', 'about/both': 'about/#both', 'about/measure': 'about/#both',
+    'about/who-we-are': 'about/#who-we-are', 'about/how-we-work': 'about/#how-we-work', 'projects/davonne': 'projects/#davonne', 'projects/jones': 'projects/#jones',
+    'projects/davonne/wall': 'projects/#wall', 'projects/davonne/plan': 'projects/#plan', 'projects/jones/living': 'projects/#living', 'projects/jones/dining': 'projects/#dining',
+    'projects/jones/palette': 'projects/#palette', 'contact/mailing-list': 'contact/#mailing-list'}
 
-def bar(i):
-    """The line at the foot of every page: the pages in this section, and the way on."""
-    name, path, label, sec = R[i][:4]
-    group = [r for r in R if sec and r[3] == sec]
-    links = ''.join(f'<a href="{r[1]}"{" aria-current=page" if r[1] == path else ""}>{r[2]}</a>' for r in group)
-    n = [r for r in group if not (sec == 'projects' and r[1] == '/projects/')]
-    count = f'<span class="bar__count">{f"{n.index(R[i]) + 1} of {len(n)}" if R[i] in n else f"{len(n)} projects"}</span>' if group else '<span class="bar__hint">Swipe up</span>'
-    back = f' data-prev="{R[i-1][1]}" data-prev-name="{R[i-1][2]}"' if i > 1 else ''
-    nxt = f'<a class="bar__next" rel="next" href="{R[i+1][1]}"><span>Next</span>{R[i+1][2]}</a>' if i + 1 < len(R) else '<a class="bar__next" href="/home/"><span>Back to</span>Home</a>'
-    return f'    <nav class="bar" aria-label="Pages"{back}><div class="wrap bar__in"><div class="bar__list">{links}</div>{count}{nxt}</div></nav>'
+def bar(i, k):
+    """The line at the foot of every screen: the parts of this page, and at the end the way on."""
+    parts = R[i][5]
+    links = ''.join(f'<a href="#{s[1]}"{" aria-current=true" if j == k else ""}>{s[2]}</a>' for j, s in enumerate(parts)) if len(parts) > 1 else ''
+    count = f'<span class="bar__count">{k + 1} of {len(parts)}</span>' if len(parts) > 1 else '<span class="bar__hint">Swipe up</span>'
+    if k + 1 < len(parts): on = f'<a class="bar__down" href="#{parts[k + 1][1]}">Scroll</a>'
+    elif i + 1 < len(R): on = f'<a class="bar__next" rel="next" href="{R[i + 1][1]}"><span>Next</span>{R[i + 1][2]}</a>'
+    else: on = '<a class="bar__next" href="/home/"><span>Back to</span>Home</a>'
+    return f'    <nav class="bar" aria-label="On this page"><div class="wrap bar__in"><div class="bar__list">{links}</div>{count}{on}</div></nav>'
+
+def screens(i):
+    out = ''
+    for k, (file, anchor, name) in enumerate(R[i][5]):
+        h = re.sub(r'\n<script.*?</script>\n?', '', read('pages', file + '.html')).replace('{{BAR}}', bar(i, k))
+        h = h.replace('<section class="', f'<section id="{anchor}" data-name="{name}" class="', 1).replace('id="t"', f'id="t-{anchor}"').replace('aria-labelledby="t"', f'aria-labelledby="t-{anchor}"')
+        if k: h = re.sub(r'<h1 (.*?)</h1>', r'<h2 \1</h2>', h, flags=re.S)
+        out += h + '\n'
+    return out
 
 demo = '--demo' in sys.argv
 out = sys.argv[sys.argv.index('--demo') + 1] if demo else SITE
@@ -53,26 +61,31 @@ def finish(h):
     h = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', h, flags=re.S)
     if 'name="robots"' not in h: h = h.replace('</title>', '</title>\n<meta name="robots" content="noindex">', 1)
     h = re.sub(r' action="/\.netlify[^"]*"', '', h).replace('"/.netlify/functions/', '"preview:')
-    return re.sub(r'((?:href|src|data-src|data-prev)=")/', lambda m: m[1] + base, h).replace('srcset="/', 'srcset="' + base).replace('data-final="/', 'data-final="' + base)
+    return re.sub(r'((?:href|src|data-src|data-prev|data-next)=")/', lambda m: m[1] + base, h).replace('srcset="/', 'srcset="' + base).replace('data-final="/', 'data-final="' + base)
 
 if demo:
     for d in ('css', 'js', 'fonts', 'projects', 'about'): shutil.copytree(os.path.join(SITE, d), os.path.join(out, d), dirs_exist_ok=True)
     for f in os.listdir(SITE):
         if re.match(r'(favicon|apple-touch|rho-logo).*\.(svg|png|ico)$', f): shutil.copy(os.path.join(SITE, f), out)
     open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(finish(open(os.path.join(SITE, '404.html'), encoding='utf-8').read()))
-for i, (name, path, label, sec, desc, look) in enumerate(R):
-    title = 'rhö interior' if name in ('welcome', 'home') else ('About us' if name == 'about' else label) + ' | rhö interior'
+metres = 0
+for i, (name, path, label, sec, desc, parts) in enumerate(R):
+    title = ('rhö interior' if name in ('welcome', 'home') else label + ' | rhö interior')
+    main = screens(i) if parts else read('pages', name + '.html')
+    prev, nxt = R[i - 1] if i > 1 else None, R[i + 1] if parts and i + 1 < len(R) else None
+    data = (f' data-prev="{prev[1]}#{prev[5][-1][1]}" data-prev-name="{prev[5][-1][2]}"' if prev else '') + (f' data-next="{nxt[1]}" data-next-name="{nxt[2]}"' if nxt else '')
     h = shell
-    for k, v in {'HOME': ' data-home' if name == 'welcome' else '', 'BODY': f' class="{look or "inner"}"', 'FROM': str(max(0, i - 1)),
-                 'TITLE': title, 'DESC': desc, 'PATH': path, 'MAIN': read('pages', name + '.html')}.items(): h = h.replace('{{' + k + '}}', v)
-    h = h.replace('{{BAR}}', bar(i))
-    h = re.sub(r'class="nav__sub" href="([^"#]+)"', lambda m: m[0] + (' aria-current="page"' if m[1] == path else ' aria-current="true"' if path.startswith(m[1]) else ''), h)
-    if sec: h = h.replace(f'    <a href="/{sec}/">', f'    <a href="/{sec}/" aria-current="{"page" if path == "/" + sec + "/" else "true"}">', 1)
+    for k, v in {'HOME': ' data-home' if name == 'welcome' else '', 'BODY': f' class="{"stacked" if parts else "welcome"}"{data}', 'FROM': str(metres),
+                 'SOLID': '' if 'screen--bleed' in main.split('>')[0] else ' is-solid', 'STACK': ' class="stack" tabindex="-1"' if parts else '',
+                 'STORY': '<script src="/js/story.js"></script>\n' if 'data-field' in main else '',
+                 'TITLE': title, 'DESC': desc, 'PATH': path, 'MAIN': main}.items(): h = h.replace('{{' + k + '}}', v)
+    if sec: h = h.replace(f'    <a href="/{sec}/">', f'    <a href="/{sec}/" aria-current="page">', 1)
+    metres += len(parts)
     f = os.path.join(out, path.strip('/'), 'index.html'); os.makedirs(os.path.dirname(f), exist_ok=True)
     open(f, 'w', encoding='utf-8').write(finish(h))
 if demo:   # preview links people may still have open
-    for old, new in (('davonne/wall', 'wall'), ('davonne/plan', 'plan'), ('jones/living', 'living'), ('jones/dining', 'dining'), ('jones/palette', 'palette')):
-        d = os.path.join(out, 'projects', old); os.makedirs(d, exist_ok=True); u = f'{base}projects/{old.split("/")[0]}/#{new}'
-        open(os.path.join(d, 'index.html'), 'w').write(f'<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={u}"><title>rhö interior</title><a href="{u}">Continue</a>')
-if not demo:
-    open(os.path.join(SITE, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>https://rhointerior.com{p[1]}</loc></url>\n' for p in PAGES) + '</urlset>\n')
+    for old, new in MOVED.items():
+        d = os.path.join(out, old); os.makedirs(d, exist_ok=True); u = base + new
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(f'<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={u}"><title>rhö interior</title><a href="{u}">Continue</a>')
+else:
+    open(os.path.join(SITE, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>https://rhointerior.com{p[1]}</loc></url>\n' for p in R) + '</urlset>\n')

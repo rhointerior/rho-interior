@@ -52,7 +52,7 @@
   <div class="tape__marker"><span class="tape__reading" id="tape-reading">0.50 m</span></div>
 </div>
 
-<header class="nav" id="nav">
+<header class="nav{{SOLID}}" id="nav">
   <a class="nav__brand" href="/home/" aria-label="rhö interior, home">
     <img src="/rho-logo-name.svg" width="92" height="58" alt="">
     <span class="nav__descriptor" aria-hidden="true">interior</span>
@@ -70,14 +70,14 @@
     <div class="nav__group">
     <a href="/about/">About us</a>
     <div class="nav__drop">
-      <a class="nav__sub" href="/about/who-we-are/">Who we are</a>
+      <a class="nav__sub" href="/about/#who-we-are">Who we are</a>
     </div>
     </div>
     <div class="nav__group">
     <a href="/projects/">Projects</a>
     <div class="nav__drop">
-      <a class="nav__sub" href="/projects/davonne/">Project Davonne</a>
-      <a class="nav__sub" href="/projects/jones/">Project Jones</a>
+      <a class="nav__sub" href="/projects/#davonne">Project Davonne</a>
+      <a class="nav__sub" href="/projects/#jones">Project Jones</a>
     </div>
     </div>
     <a href="/contact/">Contact</a>
@@ -85,14 +85,13 @@
   <button class="nav__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
-<main id="main">
+<main id="main"{{STACK}}>
 
 {{MAIN}}
 </main>
 
 <script src="/js/site.js"></script>
-<script src="/js/lenis.min.js"></script>
 <script src="/js/room.js"></script>
 <script src="/js/tape.js"></script>
-</body>
+{{STORY}}</body>
 </html>
