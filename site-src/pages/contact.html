@@ -1,0 +1,54 @@
+  <section class="screen " aria-labelledby="t">
+    <div class="wrap screen__in split split--form">
+      <div>
+        <h1 class="display display--l" id="t">Begin a project</h1>
+        <p class="contact__lead">Tell us about the space and what you want it to do.</p>
+        <p class="contact__mail"><a href="mailto:design@rhointerior.com">design@rhointerior.com</a></p>
+        <p class="contact__small">Lagos, Nigeria<br>&copy; 2026 rhö interior. RC 9578123</p>
+      </div>
+        <form class="form panel" id="enquiry-form" action="/api/enquiry" method="post" data-endpoint="/api/enquiry" data-ok="Enquiry sent. We'll reply to {email} from design@rhointerior.com.">
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+          <input type="hidden" name="t" value="">
+          <div class="field">
+            <label for="e-name">Your name</label>
+            <input id="e-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+          </div>
+          <div class="form__row form__row--two">
+            <div class="field">
+              <label for="e-email">Email</label>
+              <input id="e-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+            </div>
+            <div class="field">
+              <label for="e-phone">Phone, optional</label>
+              <input id="e-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+            </div>
+          </div>
+          <div class="form__row form__row--two">
+            <div class="field">
+              <label for="e-type">Type of project</label>
+              <select id="e-type" name="type">
+                <option>Residential interior</option>
+                <option>Hospitality or commercial</option>
+                <option>Furnishing and styling</option>
+                <option>Design consultation</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="e-location">Where is the space?</label>
+              <input id="e-location" name="location" type="text" maxlength="120" placeholder="Area and city">
+            </div>
+          </div>
+          <div class="field">
+            <label for="e-message">About the space</label>
+            <textarea id="e-message" name="message" maxlength="4000" required placeholder="What it is, what it needs to do, and any dates you are working to."></textarea>
+          </div>
+          <div class="form__actions">
+            <button class="btn" type="submit">Send enquiry</button>
+            <p class="form__note">We use these details only to reply to your enquiry.</p>
+          </div>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+    </div>
+{{BAR}}
+  </section>
