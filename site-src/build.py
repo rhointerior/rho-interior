@@ -60,7 +60,7 @@ def finish(h):
     h = re.sub(r'<link rel="canonical"[^>]*>\n|<meta (?:property="og|name="twitter)[^>]*>\n', '', h)
     h = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', h, flags=re.S)
     if 'name="robots"' not in h: h = h.replace('</title>', '</title>\n<meta name="robots" content="noindex">', 1)
-    h = re.sub(r' action="/\.netlify[^"]*"', '', h).replace('"/.netlify/functions/', '"preview:')
+    h = re.sub(r' action="/api/[^"]*"', '', h).replace('"/api/', '"preview:')
     return re.sub(r'((?:href|src|data-src|data-prev|data-next)=")/', lambda m: m[1] + base, h).replace('srcset="/', 'srcset="' + base).replace('data-final="/', 'data-final="' + base)
 
 if demo:
