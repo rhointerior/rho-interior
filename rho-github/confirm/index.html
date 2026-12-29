@@ -22,10 +22,10 @@
 <script>
 (function () {
   var token = location.hash.slice(1), say = function (h, p) { document.getElementById('head').textContent = h; document.getElementById('say').textContent = p; };
-  var old = ['This link has expired.', 'Join the mailing list again and we will send you a new one.'];
+  var old = ['This link has expired.', 'Sign up again and we will send you a new one.'];
   if (!token) { say(old[0], old[1]); return; }
   fetch('/api/confirm', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'token=' + encodeURIComponent(token) }).then(function (r) {
-    if (r.ok) { say("You're on the list.", 'We will write when we finish a new project.'); history.replaceState(null, '', location.pathname); }
+    if (r.ok) { say("You're on the list.", 'We will keep you up to date with all we do.'); history.replaceState(null, '', location.pathname); }
     else if (r.status === 400 || r.status === 410) say(old[0], old[1]);
     else throw 0;
   }).catch(function () { say("That didn't go through.", 'Open the link in the email again in a few minutes, or write to design@rhointerior.com.'); });
