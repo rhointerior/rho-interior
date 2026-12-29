@@ -14,7 +14,7 @@
 <link rel="preload" href="/rho-interior/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/rho-interior/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/rho-interior/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/rho-interior/css/site.css?v=2b606dad">
+<link rel="stylesheet" href="/rho-interior/css/site.css?v=2f4f40ad">
 <script src="/rho-interior/js/boot.js?v=1c19b54a"></script>
 </head>
 <body id="top" class="stacked" data-prev="/rho-interior/projects/#jones" data-prev-name="Project Jones" data-from="11">
@@ -121,7 +121,9 @@
         <h2 class="display display--l" id="t-mailing-list">Join our mailing list</h2>
         <p class="contact__lead">We'll email you when we finish a new project.</p>
       </div>
-          <form class="form" id="notify-form" method="post" data-endpoint="preview:subscribe" data-ok="You're on the list. A confirmation is on its way to {email}.">
+          <form class="form" id="notify-form" method="post" data-endpoint="preview:subscribe" data-ok="One more step: open the email we just sent to {email} and confirm.">
+            <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+            <input type="hidden" name="t" value="">
             <div class="field">
               <label for="n-name">Your name</label>
               <input id="n-name" name="name" type="text" autocomplete="name" maxlength="120" required>
@@ -140,7 +142,7 @@
 
 </main>
 
-<script src="/rho-interior/js/site.js?v=92390b8b"></script>
+<script src="/rho-interior/js/site.js?v=69249c3c"></script>
 <script src="/rho-interior/js/room.js?v=9fa55ef8"></script>
 <script src="/rho-interior/js/tape.js?v=35d43c19"></script>
 </body>

@@ -146,13 +146,13 @@
     var status = form.querySelector('.form__status');
     var button = form.querySelector('button[type="submit"]');
     var stamp = form.querySelector('input[name="t"]');
-    if (stamp) stamp.value = String(loadedAt);
 
     function say(state, text) { status.dataset.state = state; status.textContent = text; }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (stamp) stamp.value = String(Date.now() - loadedAt);   // how long the form was open: bots answer at once
       var data = new URLSearchParams(new FormData(form));
       var email = form.querySelector('input[type="email"]').value.trim();
       if (form.dataset.endpoint.indexOf('preview:') === 0) { say('ok', 'This is a preview, so nothing was sent. The form will work on rhointerior.com.'); return; }
@@ -163,9 +163,9 @@
         headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
         body: data.toString()
       }).then(function (res) {
+        if (res.status === 429) { say('error', 'Too many tries in a row. Wait a few minutes and try again.'); return; }
         if (!res.ok) throw new Error('status ' + res.status);
         form.reset();
-        if (stamp) stamp.value = String(loadedAt);
         say('ok', form.dataset.ok.replace('{email}', email));
       }).catch(function () {
         say('error', "That didn't send. Check your connection and try again, or write to design@rhointerior.com.");
