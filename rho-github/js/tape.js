@@ -1,8 +1,8 @@
-/* The pointer is the end of a tape measure, on the same scale as the ruler (1px = 1mm).
-   Move: the blade pays out behind the hook and winds back in.
+/* The pointer draws like an architect's pencil, on the same scale as the ruler (1px = 1mm).
+   Move: a fine ring follows the point and a hairline joins them.
    Hover a link, button or drawing: it is dimensioned.
-   Press and drag on empty space: measure anything on the page.
-   Touch: the finger pulls the tape, a swipe scrolls from part to part, and past the end to the next page.
+   Press and drag on empty space: a dimension line measures anything on the page.
+   Touch: the finger draws the line, a swipe scrolls from part to part, and past the end to the next page.
    Never when reduced motion is on. The logos are never measured. */
 (function () {
   'use strict';
@@ -14,7 +14,7 @@
 
   if (mq('(forced-colors: active)')) return;
 
-  /* ── the tape ── */
+  /* ── the line ── */
   var cv = document.createElement('canvas');
   cv.className = 'tapeline'; cv.setAttribute('aria-hidden', 'true');
   document.body.appendChild(cv);
@@ -31,9 +31,9 @@
     wake();
   }
 
-  var REST = 17, MAX = 260, HALF = 4;
-  var p = { x: -99, y: -99 };            // hook, exactly at the pointer
-  var tail = { x: -99, y: -99 };         // case end, follows
+  var MAX = 220, RING = 12;
+  var p = { x: -99, y: -99 };            // the point, exactly at the pointer
+  var tail = { x: -99, y: -99 };         // the ring, follows
   var seen = false, inside = false, down = false, field = false;
   var hot = null, hotK = 0, hotRect = null, hotText = '';
   var pull = null, pullEnd = null; // page coordinates
@@ -58,21 +58,21 @@
     if (e.pointerType && e.pointerType !== 'mouse') return;
     finger = false;
     p.x = e.clientX; p.y = e.clientY;
-    if (!seen) { seen = true; tail.x = p.x + REST * 0.7; tail.y = p.y + REST * 0.7; root.classList.add('has-tape'); }
+    if (!seen) { seen = true; tail.x = p.x; tail.y = p.y; root.classList.add('has-tape'); }
     inside = true;
     if (pull && down) pullEnd = { x: p.x + 0, y: p.y + SY() };
     else look(e.target);
     wake();
   }, { passive: true });
 
-  /* carry the tape across to the next page, so it doesn't vanish between them */
+  /* carry the pointer across to the next page, so it doesn't vanish between them */
   window.addEventListener('pagehide', function () {
     if (seen && inside && !finger) try { sessionStorage.setItem('rho-tape', [p.x, p.y, Date.now()].join()); } catch (e) {}
   });
   try {
     var was = (sessionStorage.getItem('rho-tape') || '').split(',').map(Number);
     if (was.length === 3 && Date.now() - was[2] < 4000) {
-      p.x = was[0]; p.y = was[1]; tail.x = p.x + 12; tail.y = p.y + 12;
+      p.x = was[0]; p.y = was[1]; tail.x = p.x; tail.y = p.y;
       seen = inside = true; root.classList.add('has-tape'); look(document.elementFromPoint(p.x, p.y));
     }
   } catch (e) {}
@@ -158,7 +158,7 @@
   }, { passive: true, capture: true });
   window.addEventListener('resize', size);
 
-  /* an open drawing sits above the page, so the tape moves in with it */
+  /* an open drawing sits above the page, so the line moves in with it */
   var box = document.querySelector('.lightbox');
   if (box) new MutationObserver(function () {
     var open = box.hasAttribute('open');
@@ -182,30 +182,34 @@
     g.restore();
   }
 
-  /* parchment blade from the hook (ax, ay) back to (bx, by), ticks counted from the hook */
-  function blade(ax, ay, bx, by) {
-    var dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy);
-    g.save();
-    g.translate(ax, ay); g.rotate(Math.atan2(dy, dx));
-    if (len > 4) {
-      g.fillStyle = INK; g.fillRect(1, -HALF - 1, len - 1, HALF * 2 + 2);
-      g.fillStyle = PAPER; g.fillRect(2, -HALF, len - 2, HALF * 2);
-      g.fillStyle = INK;
-      for (var i = 10, n = 1; i < len - 2; i += 10, n++) g.fillRect(i, -HALF, 1, n % 10 === 0 ? HALF * 2 : n % 5 === 0 ? 6 : 3.5);
-    }
-    g.fillStyle = INK; g.fillRect(-1, -HALF - 3, 5, HALF * 2 + 6);
-    g.fillStyle = BLADE; g.fillRect(0, -HALF - 2, 3, HALF * 2 + 4);
+  /* everything is drawn twice: a soft dark edge first, so the hairline holds on photographs, then terracotta */
+  function twice(path, width, k) {
+    [[INK, width + 2, .2], [BLADE, width, 1]].forEach(function (s) {
+      g.strokeStyle = s[0]; g.lineWidth = s[1]; g.globalAlpha = s[2] * k;
+      g.beginPath(); path(); g.stroke();
+    });
+    g.globalAlpha = 1;
+  }
+
+  /* a dimension line: a hairline with a cross mark at each end and a small one every 10 cm */
+  function measure(ax, ay, bx, by) {
+    var len = Math.hypot(bx - ax, by - ay); if (len < 2) return;
+    g.save(); g.translate(ax, ay); g.rotate(Math.atan2(by - ay, bx - ax));
+    twice(function () {
+      g.moveTo(0, 0); g.lineTo(len, 0);
+      g.moveTo(0, -8); g.lineTo(0, 8); g.moveTo(len, -8); g.lineTo(len, 8);
+      for (var i = 100; i < len - 12; i += 100) { g.moveTo(i, -3); g.lineTo(i, 3); }
+    }, 1.2, 1);
     g.restore();
   }
 
-  /* the case the blade winds into, sitting on the blade's far end */
-  function body(x, y, ang) {
-    g.save(); g.translate(x, y); g.rotate(ang);
-    g.beginPath(); g.roundRect ? g.roundRect(-3, -10, 21, 20, 5) : g.rect(-3, -10, 21, 20);
-    g.fillStyle = BLADE; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.25; g.stroke();
-    g.beginPath(); g.arc(7.5, 0, 5, 0, 7); g.stroke();
-    g.beginPath(); g.arc(7.5, 0, 1.4, 0, 7); g.fillStyle = INK; g.fill();
-    g.restore();
+  /* the point, and the ring that follows it. Over something clickable the ring opens and clears. */
+  function pointer(open) {
+    var dx = tail.x - p.x, dy = tail.y - p.y, d = Math.hypot(dx, dy), R = RING + open * 9;
+    if (d > R + 1) twice(function () { g.moveTo(p.x, p.y); g.lineTo(p.x + dx / d * (d - R), p.y + dy / d * (d - R)); }, 1, .8);
+    if (open < .98) twice(function () { g.arc(tail.x, tail.y, R, 0, 6.2832); }, 1.1, 1 - open);
+    g.beginPath(); g.arc(p.x, p.y, 4, 0, 6.2832); g.fillStyle = INK; g.globalAlpha = .45; g.fill(); g.globalAlpha = 1;
+    g.beginPath(); g.arc(p.x, p.y, 2.6, 0, 6.2832); g.fillStyle = BLADE; g.fill();
   }
 
   function dimension(r, text, k) {
@@ -230,16 +234,9 @@
     var busy = false;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
 
-    /* the case follows the hook, keeping a short stub out at rest */
-    var dx = tail.x - p.x, dy = tail.y - p.y, d = Math.hypot(dx, dy) || 1;
-    var want = d + (REST - d) * (1 - Math.exp(-dt / 95));
-    if (want > MAX) want = MAX;
-    var ang = Math.atan2(dy, dx), rest = Math.PI / 4;
-    var turn = Math.atan2(Math.sin(rest - ang), Math.cos(rest - ang));
-    var near = Math.max(0, 1 - (want - REST) / 40);
-    ang += turn * near * (1 - Math.exp(-dt / 160));
-    tail.x = p.x + Math.cos(ang) * want; tail.y = p.y + Math.sin(ang) * want;
-    if (Math.abs(want - REST) > .3 || Math.abs(turn) > .01) busy = true;
+    /* the ring glides after the point */
+    var dx = tail.x - p.x, dy = tail.y - p.y, d = Math.hypot(dx, dy), want = Math.min(MAX, d * Math.exp(-dt / 85));
+    if (d > .3) { tail.x = p.x + dx / d * want; tail.y = p.y + dy / d * want; busy = true; } else { tail.x = p.x; tail.y = p.y; }
 
     if (hot && !hot.isConnected) hot = null;
     if (hot && !down) {
@@ -255,13 +252,10 @@
       if (down && pull) {
         var sx = pull.x - 0, sy = pull.y - (finger ? 0 : SY());
         var L = Math.hypot(p.x - sx, p.y - sy);
-        blade(sx, sy, p.x, p.y);
-        body(p.x, p.y, Math.atan2(p.y - sy, p.x - sx));
+        measure(sx, sy, p.x, p.y);
         if (L > 12) label(sign || (L >= 1000 ? (L / 1000).toFixed(2) + ' m' : cm(L)), p.x, finger ? p.y - 74 : p.y + 30, 1);
       } else {
-        /* over something clickable only the hook shows, so its words stay readable */
-        if (hot && !onDrawing) blade(p.x, p.y, p.x + Math.cos(ang), p.y + Math.sin(ang));
-        else { blade(p.x, p.y, tail.x, tail.y); body(tail.x, tail.y, ang); }
+        pointer(onDrawing ? 0 : hotK);
         if (onDrawing) label('Enlarge', p.x, p.y + 44, hotK);
       }
     }

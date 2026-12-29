@@ -185,7 +185,7 @@ export const welcomeHtml = (name) => `<!DOCTYPE html>
         <tr>
           <td style="padding:36px 40px 36px;">
             <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.85;color:#F0E0CC;">Dear ${esc(name || 'Friend')},</p>
-            <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.85;color:#F0E0CC;">Thank you for your interest in <em>rhö interior</em>. We are delighted to have you on our list. We will write when we finish a new project.</p>
+            <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.85;color:#F0E0CC;">Thank you for your interest in <em>rhö interior</em>. We are delighted to have you on our list. We will keep you up to date with our projects and all we do.</p>
             <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.85;color:#F0E0CC;">Until then, we look forward to welcoming you into a world of considered design.</p>
           </td>
         </tr>
