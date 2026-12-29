@@ -164,6 +164,7 @@
         body: data.toString()
       }).then(function (res) {
         if (res.status === 429) { say('error', 'Too many tries in a row. Wait a few minutes and try again.'); return; }
+        if (res.status === 422) { form.elements.rho_x7.value = ''; say('error', "That didn't go through. Wait a few seconds and press the button again, or write to design@rhointerior.com."); return; }
         if (!res.ok) throw new Error('status ' + res.status);
         form.reset();
         say('ok', form.dataset.ok.replace('{email}', email));
