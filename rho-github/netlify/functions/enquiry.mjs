@@ -9,7 +9,7 @@ export default async (req) => {
   let f; try { f = await form(req); } catch (e) { return reply(400, { ok: false }); }
   const b = bot(f);
   if (b === 'bare') return reply(400, { ok: false });
-  if (b) { console.log('Enquiry dropped as a bot'); return reply(200, { ok: true }); }
+  if (b) { console.log('Enquiry refused as a bot'); return reply(422, { ok: false }); }
 
   const name = oneLine(clean(f.name, 120));
   const email = clean(f.email, 200);
