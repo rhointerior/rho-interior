@@ -130,7 +130,6 @@ export const confirmHtml = (link) => `<!DOCTYPE html>
               &nbsp;&nbsp;·&nbsp;&nbsp;
               <a href="https://rhointerior.com" style="color:#C87848;text-decoration:none;">rhointerior.com</a>
             </p>
-            <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:12px;font-style:italic;color:#8C7B5E;">Lagos &nbsp;·&nbsp; Nigeria</p>
           </td>
         </tr>
 
@@ -212,7 +211,6 @@ export const alreadyHtml = `<!DOCTYPE html>
               &nbsp;&nbsp;·&nbsp;&nbsp;
               <a href="https://rhointerior.com" style="color:#C87848;text-decoration:none;">rhointerior.com</a>
             </p>
-            <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:12px;font-style:italic;color:#8C7B5E;">Lagos &nbsp;·&nbsp; Nigeria</p>
           </td>
         </tr>
 
@@ -294,7 +292,6 @@ export const welcomeHtml = (name) => `<!DOCTYPE html>
               &nbsp;&nbsp;·&nbsp;&nbsp;
               <a href="https://rhointerior.com" style="color:#C87848;text-decoration:none;">rhointerior.com</a>
             </p>
-            <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:12px;font-style:italic;color:#8C7B5E;">Lagos &nbsp;·&nbsp; Nigeria</p>
           </td>
         </tr>
 
